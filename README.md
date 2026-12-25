@@ -54,7 +54,7 @@ input/
   heurigen_list.json               master metadata for every Heuriger
   austrian_public_holidays_<year>.json
   prompt.md                        instructions for updating data/ (see below)
-  WeingutKlager_2026_*.pdf         Klager's printed calendar (source for data/klager.json, see its comment)
+  WeingutKlager_<year>_*.pdf       Klager's printed calendars (source for data/klager.json, see its comment)
   assets/                          static assets copied verbatim into generated/ (CSS, icons, CNAME, favicons, fonts)
     custom.css                     all page styles (light + dark mode), no CSS framework
     app.js                         day strip, live "jetzt offen" status, list + map, next-opening overview
@@ -143,10 +143,13 @@ Key rules from `input/prompt.md`:
   wienerwein.at profiles. Schreckenschlager says to ask by phone for exact dates.
 - **Wieninger.next** — pop-up on single weekends; the dates are only on a poster image
   on the website.
-- **Szüts/Suchel** — the website lists dates only up to the end of September, although it
-  says "März bis Dezember". No later entries until new dates are published.
-- **Zum Gustl** — the website only says "every weekend in good weather" without a season
-  end.
+- **Szüts/Suchel**: the website has a calendar with exact dates and closing times
+  (2027 is entered through mid-December).
+- **Zum Gustl**: closed until further notice according to the website (December 2026).
+- **Bernreiters Marillengartl**: takes a winter break. The website announces the reopening
+  for spring 2027, so no dates are entered until then.
+- **Gerhard Klager**: the printed calendars in `input/` are the source. Tuesday and Wednesday are
+  rest days except on public holidays.
 - **Dornröschenkeller** — the own domain is offline; dates come from the wienerwein.at
   profile.
 - Many Buschenschanken close at short notice in bad weather (Bartholomäus Hütte,
