@@ -74,6 +74,9 @@
       </li>`;
   }
 
+  const scrollBehavior = () =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
   // ---------- map ----------
   let map = null;
   let markers = [];
@@ -94,6 +97,7 @@
   function renderMap(events, states) {
     const m = ensureMap();
     if (!m) return;
+    m.invalidateSize(); // the map is hidden on days without open Heurigen
     markers.forEach(mk => mk.remove());
     markers = [];
     const bounds = [];
@@ -130,7 +134,7 @@
     }
     if (!fromList) {
       const card = document.querySelector(`#list .card[data-i="${i}"]`);
-      if (card) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      if (card) card.scrollIntoView({ block: 'nearest', behavior: scrollBehavior() });
     }
   }
 
@@ -312,10 +316,10 @@
   document.addEventListener('click', ev => {
     const btn = ev.target.closest('[data-day]');
     if (!btn) return;
+    // Check first: renderDay() replaces the buttons of the day strip
+    const inStrip = btn.closest('#day-strip');
     renderDay(btn.dataset.day, true);
-    if (!btn.closest('#day-strip')) {
-      document.querySelector('.answer').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (!inStrip) window.scrollTo({ top: 0, behavior: scrollBehavior() });
   });
 
   bindList();

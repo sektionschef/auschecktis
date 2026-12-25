@@ -1,0 +1,24 @@
+{
+    "hero": {
+        "file": "weingarten",
+        "sizes": [[1200, 900], [2000, 1500]],
+        "alt": "Holztisch und Klappsessel in der Wiese vor Weinreben, am Horizont die Skyline von Wien"
+    },
+    "ausgsteckt": {
+        "file": "ausgsteckt",
+        "sizes": [[500, 480], [1000, 960]],
+        "alt": "Eingangstür vom Presshaus mit Kranz und Laterne über dem Tor, daneben eine Tafel mit der Aufschrift „Ausgsteckt“"
+    },
+    "heurige": {
+        "almdudler_standl": {
+            "file": "almdudler_standl",
+            "sizes": [[800, 450], [1600, 900]],
+            "alt": "Heurigentische unter gelb verfärbten Marillenbäumen, der Boden voller Herbstlaub"
+        },
+        "presshaus": {
+            "file": "presshaus",
+            "sizes": [[800, 450], [1600, 900]],
+            "alt": "Presshaus in der Clessgasse 63 in der Abendsonne, über der Holztür ein Kranz mit Laterne"
+        }
+    }
+}

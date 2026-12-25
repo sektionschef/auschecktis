@@ -91,6 +91,10 @@ class HeurigenSiteGenerator:
             with open(feste_path, "r", encoding="utf-8") as f:
                 self.feste = json.load(f)
 
+        # Photos: web versions in input/assets/photos/, described in input/photos.json
+        with open(os.path.join(self.input_dir, "photos.json"), "r", encoding="utf-8") as f:
+            self.photos = json.load(f)
+
         self.last_checked = self.data_last_checked()
 
     # ------------------------------------------------------------------ data
@@ -208,6 +212,8 @@ class HeurigenSiteGenerator:
             "address": self.postal_address(h.get("address", "")),
             "geo": {"@type": "GeoCoordinates", "latitude": h["lat"], "longitude": h["lng"]},
         }
+        if h["key"] in self.photos["heurige"]:
+            ld["image"] = f"{BASE_URL}/assets/photos/{self.photos['heurige'][h['key']]['file']}-og.jpg"
         if h.get("website"):
             ld["sameAs"] = [h["website"]]
         if h.get("location"):
@@ -280,11 +286,23 @@ class HeurigenSiteGenerator:
                 <div class="card-actions">{route}{website}</div>
             </li>"""
 
-    def generate_head(self, title: str, description: str, path: str, extra: str = "", index: bool = True) -> str:
+    def photo_img(self, photo: Dict[str, Any], sizes: str, css: str = "", lazy: bool = True) -> str:
+        """Responsive <img> for an entry of input/photos.json"""
+        base = f"/assets/photos/{photo['file']}"
+        srcset = ", ".join(f"{base}-{w}.webp {w}w" for w, _ in photo["sizes"])
+        width, height = photo["sizes"][-1]
+        loading = 'loading="lazy"' if lazy else 'fetchpriority="high"'
+        css_attr = f' class="{css}"' if css else ""
+        return (f'<img{css_attr} src="{base}-{photo["sizes"][0][0]}.webp" srcset="{srcset}" sizes="{sizes}" '
+                f'width="{width}" height="{height}" alt="{esc(photo["alt"])}" {loading} decoding="async">')
+
+    def generate_head(self, title: str, description: str, path: str, extra: str = "", index: bool = True,
+                      photo: Optional[Dict[str, Any]] = None) -> str:
         """Shared <head> for all pages"""
         title = esc(title)
         description = esc(description)
         canonical = f"{BASE_URL}{path}"
+        og_image = f"{BASE_URL}/assets/photos/{(photo or self.photos['hero'])['file']}-og.jpg"
         robots = "" if index else '    <meta name="robots" content="noindex, follow">\n'
         return f"""<!DOCTYPE html>
 <html lang="de">
@@ -302,7 +320,7 @@ class HeurigenSiteGenerator:
     <meta name="description" content="{description}">
 {robots}    <link rel="canonical" href="{canonical}">
     <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#141714" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#151814" media="(prefers-color-scheme: dark)">
 
     <!-- Social sharing -->
     <meta property="og:type" content="website">
@@ -311,7 +329,10 @@ class HeurigenSiteGenerator:
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{description}">
     <meta property="og:url" content="{canonical}">
-    <meta property="og:image" content="{BASE_URL}/web-app-manifest-512x512.png">
+    <meta property="og:image" content="{og_image}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- Favicons -->
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -399,24 +420,37 @@ class HeurigenSiteGenerator:
     <script data-goatcounter="https://auschecktis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>"""
 
     def page(self, head: str, body: str, data: Optional[Dict[str, Any]] = None, current: str = "",
-             leaflet: bool = True) -> str:
+             leaflet: bool = True, hero: str = "") -> str:
+        """Whole page; `hero` is the answer block shown on the vineyard photo behind the header"""
+        hero_html = ""
+        if hero:
+            hero_html = f"""
+        <div class="hero">
+            {self.photo_img(self.photos["hero"], "(max-width: 639px) 520px, 100vw", "hero-photo", lazy=False)}
+{hero}
+        </div>"""
         return f"""{head}
-<body>
+<body{' class="has-hero"' if hero else ''}>
     {self.generate_header(current)}
-    <main class="wrap">
+    <main>{hero_html}
+        <div class="wrap">
 {body}
+        </div>
     </main>
     {self.generate_footer()}
     {self.generate_scripts(data, leaflet)}
 </body>
 </html>"""
 
-    def list_and_map(self, day_events: List[Dict[str, Any]], empty_text: str) -> str:
-        if not day_events:
+    def list_and_map(self, day_events: List[Dict[str, Any]], empty_text: str = "") -> str:
+        """List and map of one day. Without `empty_text` both are always rendered:
+        the index page needs them because assets/app.js fills them for other days."""
+        if not day_events and empty_text:
             return f'\n        <p class="empty">{empty_text}</p>'
         cards = "\n".join(self.generate_event_html(e, i) for i, e in enumerate(day_events))
         return f"""
-        <div class="layout">
+        <h2 class="sr-only">Liste und Karte</h2>
+        <div class="layout{'' if day_events else ' is-empty'}">
             <ol class="cards" id="list">{cards}
             </ol>
             <div class="map-wrap"><div id="map" role="region" aria-label="Karte"></div></div>
@@ -484,15 +518,15 @@ class HeurigenSiteGenerator:
         )
         data = {"mode": "index", "today": today, "events": upcoming, "heurigen": heurigen_data}
 
-        body = f"""
+        hero = f"""
         <section class="answer" aria-live="polite">
             <p class="eyebrow" id="day-label">Heute · {long_date(self.today, year=False)}</p>
             <h1 class="answer-title" id="day-title">{self.count_headline(len(today_events), "heute")}</h1>
             <p class="answer-sub" id="day-sub">Heurigenkalender für Stammersdorf</p>
-        </section>
-
+        </section>"""
+        body = f"""
         <nav class="day-strip" id="day-strip" aria-label="Tag auswählen"></nav>
-{self.list_and_map(today_events, "Heute hat laut unseren Daten kein Heuriger in Stammersdorf ausg'steckt.")}
+{self.list_and_map(today_events)}
 
         <section class="section" id="alle">
             <h2>Wann hat mein Heuriger wieder offen?</h2>
@@ -523,7 +557,7 @@ class HeurigenSiteGenerator:
                 <li><strong>Frei &amp; offen</strong><span>Ohne Werbung, ohne Anmeldung, Open Source.</span></li>
             </ul>
         </section>"""
-        return self.page(head, body, data, current="/")
+        return self.page(head, body, data, current="/", hero=hero)
 
     def generate_faq(self) -> str:
         checked = f" Zuletzt geprüft am {self.last_checked}." if self.last_checked else ""
@@ -554,7 +588,15 @@ class HeurigenSiteGenerator:
         return f"""<section class="section faq" id="faq">
             <h2>Häufige Fragen zum Heurigen in Stammersdorf</h2>
             <p class="section-lead">AusCheckt is ist der Heurigenkalender für Stammersdorf und die Stammersdorfer Kellergasse in Floridsdorf, dem 21. Bezirk von Wien.</p>
+            <div class="faq-layout">
+                <div>
 {items}
+                </div>
+                <figure class="faq-photo">
+                    {self.photo_img(self.photos["ausgsteckt"], "(max-width: 899px) 100vw, 360px")}
+                    <figcaption>Der Eingang vom <a href="{self.heurigen_master["presshaus"]["page"]}">Presshaus</a> in der Clessgasse.</figcaption>
+                </figure>
+            </div>
         </section>"""
 
     def generate_day_list_page(self, events: List[Dict[str, Any]], d: date, path: str, title: str,
@@ -575,15 +617,16 @@ class HeurigenSiteGenerator:
             index=index,
         )
         data = {"mode": "day", "date": d.isoformat(), "events": [self.public_event(e) for e in day_events]}
-        body = f"""
+        hero = f"""
         <section class="answer">
             <p class="eyebrow">{long_date(d)}</p>
             <h1 class="answer-title">{question}</h1>
             <p class="answer-sub">{sub}</p>
-        </section>
+        </section>"""
+        body = f"""
 {self.list_and_map(day_events, empty)}
         <p class="more-link"><a href="/#{d.isoformat()}">Alle Tage im Heurigenkalender →</a></p>"""
-        return self.page(head, body, data, current=current)
+        return self.page(head, body, data, current=current, hero=hero)
 
     def weekend_dates(self) -> List[date]:
         """Friday to Sunday of the current weekend, or the next one (Mon–Thu)"""
@@ -635,12 +678,13 @@ class HeurigenSiteGenerator:
             "/wochenende/",
             self.json_ld(self.item_list_ld(f"Heurige in Stammersdorf am Wochenende {span}", keys)) if keys else "",
         )
-        body = f"""
+        hero = f"""
         <section class="answer">
             <p class="eyebrow">Wochenende · {span}</p>
             <h1 class="answer-title">Welche Heurigen haben am Wochenende offen?</h1>
             <p class="answer-sub">{n} {'Heuriger' if n == 1 else 'Heurige'} in Stammersdorf {'hat' if n == 1 else 'haben'} an diesem Wochenende ausg'steckt.</p>
-        </section>
+        </section>"""
+        body = f"""
         <div class="layout">
             <div class="weekend" id="list">
 {chr(10).join(sections)}
@@ -648,7 +692,7 @@ class HeurigenSiteGenerator:
             <div class="map-wrap"><div id="map" role="region" aria-label="Karte"></div></div>
         </div>
         <p class="more-link"><a href="/">Zum Heurigenkalender →</a></p>"""
-        return self.page(head, body, {"mode": "places", "events": places}, current="/wochenende/")
+        return self.page(head, body, {"mode": "places", "events": places}, current="/wochenende/", hero=hero)
 
     def generate_heuriger_page(self, h: Dict[str, Any], events: List[Dict[str, Any]]) -> str:
         today = self.today.isoformat()
@@ -695,6 +739,23 @@ class HeurigenSiteGenerator:
             description = (f"{h['label']} in Stammersdorf ({self.full_address(h)}): Öffnungszeiten, "
                            f"ausg'steckt-Termine, Karte und Route.")
 
+        photo = self.photos["heurige"].get(h["key"])
+        map_html = '<div class="map-wrap"><div id="map" class="map-small" role="region" aria-label="Karte"></div></div>'
+        if photo:
+            # The photo takes the map's place, the map moves next to the dates
+            aside = f'<div class="place-photo">{self.photo_img(photo, "(max-width: 899px) 100vw, 580px", lazy=False)}</div>'
+            dates_html = f"""            <div class="layout">
+                <div class="months">
+{dates_html}
+                </div>
+                {map_html}
+            </div>"""
+        else:
+            aside = map_html
+            dates_html = f"""            <div class="months">
+{dates_html}
+            </div>"""
+
         status_cls = " is-today" if upcoming and upcoming[0]["start"][:10] == today else ""
         website = f'<a class="btn btn-ghost" href="{esc(h["website"])}" target="_blank" rel="noopener">Website</a>' if h.get("website") else ""
         route = f'<a class="btn" href="{esc(h["location"])}" target="_blank" rel="noopener">Route</a>' if h.get("location") else ""
@@ -712,6 +773,7 @@ class HeurigenSiteGenerator:
             description,
             h["page"],
             self.json_ld(ld),
+            photo=photo,
         )
         place = {"title": h["label"], "lat": h["lat"], "lng": h["lng"], "url": h.get("website", ""),
                  "mapLink": h.get("location", ""), "address": self.full_address(h)}
@@ -719,20 +781,17 @@ class HeurigenSiteGenerator:
         <nav class="breadcrumb" aria-label="Brotkrumen"><a href="/">Heurigenkalender</a> › <a href="/#alle">Heurige</a> › {name}</nav>
         <div class="layout layout-place">
             <section class="place">
-                <p class="eyebrow">Heuriger in Stammersdorf</p>
                 <h1 class="place-title">{name}</h1>
-                <p class="place-address">{address}</p>
+                <p class="place-address">Heuriger in Stammersdorf · {address}</p>
                 <p class="place-status{status_cls}">{esc(status)}</p>
                 <div class="card-actions">{route}{website}</div>
             </section>
-            <div class="map-wrap"><div id="map" class="map-small" role="region" aria-label="Karte"></div></div>
+            {aside}
         </div>
 
         <section class="section">
             <h2>Ausg'steckt-Termine</h2>
-            <div class="months">
 {dates_html}
-            </div>
         </section>
 
         <section class="section">
@@ -822,13 +881,14 @@ class HeurigenSiteGenerator:
     def generate_404_page(self) -> str:
         head = self.generate_head("Seite nicht gefunden – AusCheckt is",
                                   "Diese Seite gibt es nicht (mehr).", "/404.html", index=False)
-        body = """
+        hero = """
         <section class="answer">
             <h1 class="answer-title">Hier hat niemand ausg'steckt.</h1>
             <p class="answer-sub">Diese Seite gibt es nicht (mehr) – vielleicht war es ein vergangener Tag.</p>
-        </section>
+        </section>"""
+        body = """
         <p class="more-link"><a class="btn" href="/heute/">Wer hat heute offen?</a></p>"""
-        return self.page(head, body, None, leaflet=False)
+        return self.page(head, body, None, leaflet=False, hero=hero)
 
     # ---------------------------------------------------------------- build
 
