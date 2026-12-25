@@ -143,10 +143,13 @@ Key rules from `input/prompt.md`:
   wienerwein.at profiles. Schreckenschlager says to ask by phone for exact dates.
 - **Wieninger.next** — pop-up on single weekends; the dates are only on a poster image
   on the website.
-- **Szüts/Suchel** — the website lists dates only up to the end of September, although it
-  says "März bis Dezember". No later entries until new dates are published.
-- **Zum Gustl** — the website only says "every weekend in good weather" without a season
-  end.
+- **Szüts/Suchel**: the website has a calendar with exact dates and closing times
+  (2027 is entered through mid-December).
+- **Zum Gustl**: closed until further notice according to the website (December 2026).
+- **Bernreiters Marillengartl**: takes a winter break. The website announces the reopening
+  for spring 2027, so no dates are entered until then.
+- **Gerhard Klager**: the 2027 calendar is a PDF on the website. The 2027 entries come from the
+  website text and leave out holidays and year-end days that fall on a Tuesday or Wednesday.
 - **Dornröschenkeller** — the own domain is offline; dates come from the wienerwein.at
   profile.
 - Many Buschenschanken close at short notice in bad weather (Bartholomäus Hütte,
