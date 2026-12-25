@@ -20,9 +20,16 @@
   --brand: #457c43;
   --brand-hover: #2f5a2e;
   --on-brand: #ffffff;
-  --amber: #a3650f;
+  --amber: #8f570b;
   --amber-soft: #fbf0dc;
-  --closed: #8a8f88;
+  --closed: #686e67;
+  --soon: #a3650f;
+  --closed-fill: #686e67;
+  --sky: #69add9;
+  --on-sky: #10200f;
+  --focus: #10200f;
+  --photo-filter: none;
+  --header-h: 180px;
   --shadow: 0 1px 2px rgba(31, 36, 31, 0.06), 0 4px 16px rgba(31, 36, 31, 0.06);
   --icon-filter: none;
   --tile-filter: none;
@@ -45,7 +52,12 @@
     --brand-hover: #548f51;
     --amber: #d9a24e;
     --amber-soft: #382c19;
-    --closed: #7b8279;
+    --closed: #959c92;
+    --closed-fill: #686e67;
+    --sky: #253e4e;
+    --on-sky: #f3f6f0;
+    --focus: #f3f6f0;
+    --photo-filter: brightness(0.36);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     --icon-filter: invert(1);
     --tile-filter: brightness(0.78) saturate(0.85);
@@ -66,7 +78,12 @@
   --brand-hover: #548f51;
   --amber: #d9a24e;
   --amber-soft: #382c19;
-  --closed: #7b8279;
+  --closed: #959c92;
+  --closed-fill: #686e67;
+  --sky: #253e4e;
+  --on-sky: #f3f6f0;
+  --focus: #f3f6f0;
+  --photo-filter: brightness(0.36);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   --icon-filter: invert(1);
   --tile-filter: brightness(0.78) saturate(0.85);
@@ -125,12 +142,33 @@ button {
   font-family: "Old London", serif;
 }
 
+::selection {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+img {
+  max-width: 100%;
+}
+
+main {
+  flex: 1;
+}
+
 .wrap {
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 16px;
-  flex: 1;
 }
 
 /* ---------- Header ---------- */
@@ -180,11 +218,80 @@ button {
   font-style: italic;
 }
 
+/* ---------- Vineyard photo behind header and answer ---------- */
+/* The photo hangs on the bottom edge and its horizon stays below the text;
+   where it ends above, --sky continues the photo's sky. */
+.has-hero .site-header {
+  z-index: 1;
+}
+
+.hero {
+  --hero-land: 250px; /* visible height below the horizon */
+  position: relative;
+  overflow: hidden;
+  margin-top: calc(-1 * var(--header-h));
+  padding: var(--header-h) 16px var(--hero-land);
+  margin-bottom: 16px;
+  background: var(--sky);
+}
+
+.hero-photo {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  /* the horizon sits at 46% of the 4:3 photo */
+  height: calc(34.5vw + var(--hero-land));
+  object-fit: cover;
+  object-position: 50% 0;
+  filter: var(--photo-filter);
+}
+
+.hero .answer {
+  position: relative;
+}
+
+.has-hero .logo,
+.has-hero .tagline,
+.has-hero .site-nav a,
+.hero .eyebrow,
+.hero .answer-title,
+.hero .answer-sub,
+.hero .link-btn {
+  color: var(--on-sky);
+}
+
+.has-hero .logo:hover,
+.has-hero .site-nav a:hover,
+.has-hero .site-nav a[aria-current="page"] {
+  color: var(--on-sky);
+}
+
+.has-hero .site-nav a:hover,
+.has-hero .site-nav a[aria-current="page"] {
+  border-bottom-color: currentColor;
+}
+
+.has-hero :focus-visible {
+  outline-color: var(--focus);
+}
+
+@media (max-width: 639px) {
+  .hero {
+    --hero-land: 150px;
+  }
+  .hero-photo {
+    height: 290px;
+    object-position: 58% 100%;
+    -webkit-mask-image: linear-gradient(transparent, #000 38%);
+    mask-image: linear-gradient(transparent, #000 38%);
+  }
+}
+
 /* ---------- Answer ---------- */
 .answer {
   text-align: center;
   padding: 20px 0 16px;
-  scroll-margin-top: 12px;
 }
 
 .eyebrow {
@@ -199,6 +306,7 @@ button {
   font-size: clamp(1.6rem, 5.5vw, 2.4rem);
   font-weight: 700;
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 .answer-sub {
@@ -314,11 +422,11 @@ button {
 }
 
 .day[aria-pressed="true"] .day-name {
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--on-brand);
 }
 
 .day[aria-pressed="true"] .day-count {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.22);
   color: var(--on-brand);
 }
 
@@ -390,7 +498,12 @@ button {
 }
 
 .card.is-closed {
-  opacity: 0.6;
+  background: transparent;
+  box-shadow: none;
+}
+
+.card.is-closed .card-title {
+  color: var(--muted);
 }
 
 .card-num {
@@ -409,11 +522,11 @@ button {
 }
 
 .card.is-soon .card-num {
-  background: var(--amber);
+  background: var(--soon);
 }
 
 .card.is-closed .card-num {
-  background: var(--closed);
+  background: var(--closed-fill);
 }
 
 .card-body {
@@ -469,8 +582,8 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
-  padding: 0 14px;
+  min-height: 40px;
+  padding: 0 16px;
   border-radius: 999px;
   border: 1px solid var(--brand);
   background: var(--brand);
@@ -516,7 +629,7 @@ button {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #457c43;
+  background: var(--brand);
   border: 2px solid #fff;
   color: #fff;
   font: 700 0.85rem/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -524,11 +637,11 @@ button {
 }
 
 .pin-soon {
-  background: #a3650f;
+  background: var(--soon);
 }
 
 .pin-closed {
-  background: #8a8f88;
+  background: var(--closed-fill);
 }
 
 .leaflet-popup-content a {
@@ -686,7 +799,7 @@ button {
 .site-nav a {
   color: var(--muted);
   text-decoration: none;
-  padding: 2px 0;
+  padding: 8px 0 4px;
   border-bottom: 2px solid transparent;
 }
 
@@ -749,6 +862,35 @@ button {
 .place-address {
   margin: 6px 0 0;
   color: var(--muted);
+}
+
+.place-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+/* On small screens name and status come first, the map after them */
+.layout-place .map-wrap,
+.section .layout .map-wrap {
+  order: 0;
+}
+
+.months .empty {
+  grid-column: 1 / -1;
+  max-width: 52ch;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.section .layout {
+  margin-top: 16px;
+}
+
+.section .layout .months {
+  margin-top: 0;
 }
 
 .place-status {
@@ -818,7 +960,7 @@ button {
 }
 
 .chip-links a {
-  padding: 5px 12px;
+  padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--card);
@@ -909,6 +1051,28 @@ button {
   cursor: pointer;
 }
 
+.faq-layout {
+  display: grid;
+  gap: 24px;
+}
+
+.faq-photo {
+  margin: 0;
+}
+
+.faq-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.faq-photo figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .faq summary:hover {
   color: var(--green);
 }
@@ -994,5 +1158,47 @@ button {
   }
   .why-grid {
     grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .faq-layout {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 639px) {
+  :root {
+    --header-h: 172px;
+  }
+  .site-header {
+    padding: 20px 12px 0;
+  }
+  .site-nav {
+    justify-content: center;
+    gap: 0 clamp(8px, 3.2vw, 14px);
+    margin-top: 6px;
+    font-size: clamp(0.8rem, 3.5vw, 0.88rem);
+  }
+  .answer {
+    padding: 12px 0;
+  }
+  .btn {
+    min-height: 44px;
+  }
+  .all-next {
+    padding: 10px 0;
+    margin: -10px 0;
+  }
+  #map {
+    height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day,
+  .card {
+    transition: none;
   }
 }

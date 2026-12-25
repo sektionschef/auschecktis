@@ -59,6 +59,7 @@ input/
     custom.css                     all page styles (light + dark mode), no CSS framework
     app.js                         day strip, live "jetzt offen" status, list + map, next-opening overview
   feste.json                       Kellergasse festivals (name, description, dates) for /feste/<slug>/
+  photos.json                      which photo goes where, with sizes and alt text (see "Photos")
   qr_codes/                        printable QR-code flyer (index.html + SVG)
 data/
   <key>.json                       opening-hour events per Heuriger
@@ -68,6 +69,23 @@ build_static_site.py               the static site generator used in production
 validate_data.py                   data checks, run by build.sh before building
 build.sh                           build script (used locally and by CI)
 .github/workflows/build-deploy.yml CI: build + deploy to GitHub Pages (on push to main and daily)
+```
+
+## Photos
+
+`input/photos.json` lists the photo behind the header (`hero`), the one in the FAQ
+(`ausgsteckt`) and one per Heuriger (`heurige`, by key). Heurige without an entry simply show
+the map. The files are in `input/assets/photos/`: `<file>-<width>.webp` for every entry in
+`sizes`, plus `<file>-og.jpg` (1200 × 630) as preview image for shared links.
+
+Original photos stay out of Git (`.gitignore`), because they are large and contain the GPS
+position. To add a photo for a Heuriger, create the web versions with ImageMagick and add
+the entry to `photos.json`:
+
+```bash
+convert original.jpg -auto-orient -resize 1600x -strip -quality 74 <key>-1600.webp
+convert original.jpg -auto-orient -resize 800x -strip -quality 74 <key>-800.webp
+convert original.jpg -auto-orient -resize 1200x630^ -gravity center -extent 1200x630 -strip -quality 80 <key>-og.jpg
 ```
 
 ## Data schema

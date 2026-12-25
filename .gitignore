@@ -1,2 +1,7 @@
 generated/
 __pycache__/
+# Original photos stay local (large, with GPS data); only the web versions are published
+input/assets/photos/*.jpg
+input/assets/photos/*.jpeg
+input/assets/photos/*.JPG
+!input/assets/photos/*-og.jpg
