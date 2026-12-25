@@ -6,6 +6,15 @@
   font-display: swap;
 }
 
+/* Headings: half blackletter, half roman, matches the logo (SIL Open Font License) */
+@font-face {
+  font-family: "Grenze";
+  src: url("assets/font_grenze/Grenze-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ---------- Tokens ---------- */
 /* --green = text/accent colour, --brand = filled surfaces (buttons, pins, selected day) */
 :root {
@@ -124,7 +133,10 @@ a:hover {
 h1,
 h2,
 h3 {
-  line-height: 1.2;
+  font-family: "Grenze", Georgia, serif;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  line-height: 1.15;
   margin: 0;
 }
 
@@ -311,9 +323,8 @@ main {
 }
 
 .answer-title {
-  font-size: clamp(1.6rem, 5.5vw, 2.4rem);
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: clamp(2rem, 7.4vw, 3rem);
+  line-height: 1.05;
   text-wrap: balance;
 }
 
@@ -537,8 +548,7 @@ main {
 }
 
 .card-title {
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1.35rem;
 }
 
 .card-hours {
@@ -679,8 +689,7 @@ main {
 }
 
 .section h2 {
-  font-size: 1.4rem;
-  font-weight: 700;
+  font-size: 1.75rem;
 }
 
 .section-lead {
@@ -744,7 +753,7 @@ main {
 
 .all-none-title {
   margin: 24px 0 10px;
-  font-size: 1rem;
+  font-size: 1.25rem;
   color: var(--muted);
 }
 
@@ -878,9 +887,7 @@ main {
 }
 
 .place-title {
-  font-size: clamp(1.9rem, 6vw, 2.6rem);
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: clamp(2.3rem, 7.5vw, 3.2rem);
 }
 
 .place-address {
@@ -938,7 +945,7 @@ main {
 }
 
 .month h3 {
-  font-size: 1rem;
+  font-size: 1.25rem;
   margin-bottom: 6px;
   color: var(--green);
 }
@@ -1034,7 +1041,7 @@ h2 + .chip-links {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 1.2rem;
+  font-size: 1.5rem;
   margin-bottom: 10px;
 }
 
@@ -1043,6 +1050,7 @@ h2 + .chip-links {
   border-radius: 999px;
   background: var(--green-soft);
   color: var(--green-dark);
+  font-family: system-ui, sans-serif;
   font-size: 0.85rem;
 }
 
