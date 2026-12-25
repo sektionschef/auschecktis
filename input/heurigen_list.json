@@ -9,16 +9,6 @@
         "lat": 48.303258,
         "lng": 16.410771
     },
-    "barthuette": {
-        "label": "Bartholomäus Hütte",
-        "website": "https://www.fritsch-wein.at/",
-        "address": "Untere Jungenberggasse",
-        "link_opening_hours_page": "https://www.fritsch-wein.at/#buschenschank",
-        "comment": "Laut Wirt haben sie bei schönem Wetter Samstag, Sonntag und Feiertag ab 15 Uhr geöffnet.",
-        "location": "https://maps.app.goo.gl/QBX2VTs7T5dtQi6i9",
-        "lat": 48.305259417470396,
-        "lng": 16.393890273552877
-    },
     "almdudler_standl": {
         "label": "Bernreiters Marillengartl",
         "website": "https://www.bernreiter.at/",
@@ -58,16 +48,6 @@
         "location": "https://maps.app.goo.gl/sCdkrf5bgXvmQER37",
         "lat": 48.30696791263042,
         "lng": 16.423986826531245
-    },
-    "lentner_koarl": {
-        "label": "Keller am Berg",
-        "website": "https://www.keller-am-berg.at/",
-        "address": "Clessgasse 31",
-        "link_opening_hours_page": "",
-        "comment": "Die Öffnungszeiten sind Samstag, Sonntag u. Feiertag ab 14:00 Uhr",
-        "location": "https://maps.app.goo.gl/vvD53RYnfxnHiCm98",
-        "lat": 48.303654,
-        "lng": 16.407432
     },
     "leopold": {
         "label": "Winzerhof Leopold",

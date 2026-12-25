@@ -52,6 +52,7 @@ generated/                 final static site (index page, /day/YYYY-MM-DD.html p
 ```
 input/
   heurigen_list.json               master metadata for every Heuriger
+  heurigen_paused.json             Heurigen taken off the site for now (see "Known special cases")
   austrian_public_holidays_<year>.json
   prompt.md                        instructions for updating data/ (see below)
   WeingutKlager_<year>_*.pdf       Klager's printed calendars (source for data/klager.json, see its comment)
@@ -170,6 +171,10 @@ Key rules from `input/prompt.md`:
   rest days except on public holidays.
 - **Dornröschenkeller** — the own domain is offline; dates come from the wienerwein.at
   profile.
+- **Bartholomäus Hütte**, **Keller am Berg**: off the site since December 2026 because no
+  current dates are known. To bring one back, move its entry from `input/heurigen_paused.json`
+  to `input/heurigen_list.json` and create `data/<key>.json` with the new dates. The 2026 dates
+  are in `data/archive/<key>_2026.json`.
 - Many Buschenschanken close at short notice in bad weather (Bartholomäus Hütte,
   Biohof N°5, Zum Gustl, Ausblick Wien). The site can't reflect that.
 
