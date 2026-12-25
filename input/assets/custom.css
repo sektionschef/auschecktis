@@ -226,7 +226,7 @@ main {
 }
 
 .hero {
-  --hero-land: 250px; /* visible height below the horizon */
+  --hero-land: clamp(170px, 16.5vw, 230px); /* visible height below the horizon */
   position: relative;
   overflow: hidden;
   margin-top: calc(-1 * var(--header-h));
@@ -249,6 +249,16 @@ main {
 
 .hero .answer {
   position: relative;
+}
+
+/* Paper label, so the live status stays readable in front of the sky */
+.hero .answer-sub:has(.live-dot) {
+  display: inline-block;
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .has-hero .logo,
@@ -278,11 +288,9 @@ main {
 
 @media (max-width: 639px) {
   .hero {
-    --hero-land: 150px;
+    --hero-land: 92px;
   }
   .hero-photo {
-    height: 290px;
-    object-position: 58% 100%;
     -webkit-mask-image: linear-gradient(transparent, #000 38%);
     mask-image: linear-gradient(transparent, #000 38%);
   }
@@ -454,10 +462,6 @@ main {
   display: none;
 }
 
-.map-wrap {
-  order: -1;
-}
-
 #map {
   height: 260px;
   border-radius: var(--radius);
@@ -477,13 +481,10 @@ main {
 .card {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  grid-template-areas:
-    "num body badge"
-    "num actions actions";
+  grid-template-areas: "num body actions";
   align-items: center;
   column-gap: 12px;
-  row-gap: 8px;
-  padding: 12px 14px;
+  padding: 10px 14px;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -502,13 +503,13 @@ main {
   box-shadow: none;
 }
 
-.card.is-closed .card-title {
+.card.is-closed .card-title,
+.card.is-closed .card-hours {
   color: var(--muted);
 }
 
 .card-num {
   grid-area: num;
-  align-self: start;
   display: grid;
   place-items: center;
   width: 30px;
@@ -521,7 +522,8 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
-.card.is-soon .card-num {
+.card.is-soon .card-num,
+.card.is-late .card-num {
   background: var(--soon);
 }
 
@@ -540,14 +542,17 @@ main {
 }
 
 .card-hours {
-  margin: 1px 0 0;
-  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 .badge {
-  grid-area: badge;
-  align-self: start;
   white-space: nowrap;
   padding: 3px 9px;
   border-radius: 999px;
@@ -560,7 +565,8 @@ main {
   color: var(--green-dark);
 }
 
-.badge-soon {
+.badge-soon,
+.badge-late {
   background: var(--amber-soft);
   color: var(--amber);
 }
@@ -574,8 +580,21 @@ main {
 .card-actions {
   grid-area: actions;
   display: flex;
-  gap: 8px;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.card-web {
+  padding: 3px 6px;
+  font-size: 0.88rem;
+  text-underline-offset: 3px;
+}
+
+.place-actions {
+  display: flex;
   flex-wrap: wrap;
+  gap: 8px;
 }
 
 .btn {
@@ -636,12 +655,17 @@ main {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 }
 
-.pin-soon {
-  background: var(--soon);
+/* Status is also visible without colour: ring = not open yet or unclear, small = closed */
+.pin-soon,
+.pin-late {
+  background: #fff;
+  border-color: var(--soon);
+  color: var(--soon);
 }
 
 .pin-closed {
   background: var(--closed-fill);
+  transform: scale(0.75);
 }
 
 .leaflet-popup-content a {
@@ -718,9 +742,10 @@ main {
   font-weight: 700;
 }
 
-.all-none {
-  color: var(--closed);
-  font-size: 0.92rem;
+.all-none-title {
+  margin: 24px 0 10px;
+  font-size: 1rem;
+  color: var(--muted);
 }
 
 .why-grid {
@@ -732,9 +757,8 @@ main {
 }
 
 .why-grid li {
-  padding: 16px;
-  background: var(--green-soft);
-  border-radius: var(--radius);
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
 
 .why-grid strong {
@@ -871,12 +895,6 @@ main {
   border-radius: var(--radius);
 }
 
-/* On small screens name and status come first, the map after them */
-.layout-place .map-wrap,
-.section .layout .map-wrap {
-  order: 0;
-}
-
 .months .empty {
   grid-column: 1 / -1;
   max-width: 52ch;
@@ -925,6 +943,34 @@ main {
   color: var(--green);
 }
 
+h2 + .chip-links {
+  margin-top: 14px;
+}
+
+.months-later {
+  display: grid;
+  gap: 0 24px;
+  margin-top: 24px;
+  align-items: start;
+}
+
+.month-later {
+  border-bottom: 1px solid var(--line);
+}
+
+.month-later summary {
+  padding: 12px 2px;
+  color: var(--green);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.month-later summary span {
+  margin-left: 6px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
 .date-list,
 .fest-open {
   list-style: none;
@@ -954,12 +1000,16 @@ main {
 }
 
 .chip-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
 .chip-links a {
+  display: block;
   padding: 8px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -997,7 +1047,6 @@ main {
 }
 
 .card-compact {
-  grid-template-areas: "num body badge";
   padding: 10px 12px;
 }
 
@@ -1130,6 +1179,9 @@ main {
   .fest-list {
     grid-template-columns: 1fr 1fr;
   }
+  .months-later {
+    grid-template-columns: 1fr 1fr;
+  }
   .months {
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   }
@@ -1149,12 +1201,11 @@ main {
     gap: 24px;
   }
   .map-wrap {
-    order: 0;
     position: sticky;
     top: 16px;
   }
   #map {
-    height: min(620px, calc(100vh - 32px));
+    height: min(440px, calc(100vh - 32px));
   }
   .why-grid {
     grid-template-columns: repeat(4, 1fr);
@@ -1162,6 +1213,21 @@ main {
 }
 
 @media (min-width: 900px) {
+  /* Next two months on the left, later ones on the right */
+  .dates-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+    margin-top: 16px;
+  }
+  .dates-split .months,
+  .dates-split .months-later {
+    margin-top: 0;
+  }
+  .dates-split .months-later {
+    grid-template-columns: 1fr;
+  }
   .faq-layout {
     grid-template-columns: minmax(0, 1fr) 360px;
     gap: 40px;
@@ -1182,7 +1248,7 @@ main {
     font-size: clamp(0.8rem, 3.5vw, 0.88rem);
   }
   .answer {
-    padding: 12px 0;
+    padding: 8px 0 12px;
   }
   .btn {
     min-height: 44px;

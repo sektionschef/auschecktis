@@ -14,6 +14,7 @@
   const WD_SHORT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
   const MONTHS = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August',
     'September', 'Oktober', 'November', 'Dezember'];
+  const LATE = 22 * 60; // most Heurige close at 22:00 or earlier
   const CENTER = [48.3045, 16.405];
 
   // ---------- helpers ----------
@@ -47,10 +48,15 @@
   function status(e, iso) {
     if (iso !== todayISO) return null;
     const start = minutes(e.start);
-    const end = hasEnd(e) ? minutes(e.end) : 24 * 60;
-    if (nowMin < start) return { cls: 'soon', text: `öffnet um ${time(e.start)}`, order: 1 };
+    if (nowMin < start) return { cls: 'soon', text: `öffnet um ${time(e.start)}`, order: 2 };
+    if (!hasEnd(e)) {
+      // Closing time unknown: after LATE we no longer claim that it is open
+      return nowMin < LATE ? { cls: 'open', text: `offen seit ${time(e.start)}`, order: 0 }
+        : { cls: 'late', text: 'Schluss nicht bekannt', order: 1 };
+    }
+    const end = minutes(e.end);
     if (nowMin < end) return { cls: 'open', text: 'jetzt offen', order: 0 };
-    return { cls: 'closed', text: 'heute schon zu', order: 2 };
+    return { cls: 'closed', text: 'heute schon zu', order: 3 };
   }
 
   function eventsOn(iso) {
@@ -61,15 +67,14 @@
 
   function cardHTML(e, i, st) {
     const route = e.mapLink ? `<a class="btn" href="${esc(e.mapLink)}" target="_blank" rel="noopener">Route</a>` : '';
-    const web = e.url ? `<a class="btn btn-ghost" href="${esc(e.url)}" target="_blank" rel="noopener">Website</a>` : '';
+    const web = e.url ? `<a class="card-web" href="${esc(e.url)}" target="_blank" rel="noopener">Website</a>` : '';
     const badge = st ? `<span class="badge badge-${st.cls}">${st.text}</span>` : '';
     return `<li class="card${st ? ' is-' + st.cls : ''}" data-i="${i}">
         <span class="card-num" aria-hidden="true">${i + 1}</span>
         <div class="card-body">
           <h3 class="card-title">${e.page ? `<a href="${esc(e.page)}">${esc(e.title)}</a>` : esc(e.title)}</h3>
-          <p class="card-hours">${hoursLabel(e)}</p>
+          <p class="card-hours"><time datetime="${esc(e.start)}">${hoursLabel(e)}</time>${badge}</p>
         </div>
-        ${badge}
         <div class="card-actions">${route}${web}</div>
       </li>`;
   }
@@ -85,7 +90,9 @@
     const el = document.getElementById('map');
     if (!el || typeof L === 'undefined') return null;
     if (!map) {
-      map = L.map(el, { scrollWheelZoom: false }).setView(CENTER, 14);
+      // Zoom buttons bottom left, where they cover no pins; touch screens zoom with two fingers
+      map = L.map(el, { scrollWheelZoom: false, zoomControl: false }).setView(CENTER, 14);
+      if (!window.matchMedia('(pointer: coarse)').matches) L.control.zoom({ position: 'bottomleft' }).addTo(map);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap contributors',
         maxZoom: 19,
@@ -106,14 +113,15 @@
       const st = states[i];
       const icon = L.divIcon({
         className: 'pin-wrap',
-        html: `<span class="pin${st ? ' pin-' + st.cls : ''}">${i + 1}</span>`,
+        // A single place needs no number
+        html: `<span class="pin${st ? ' pin-' + st.cls : ''}">${DATA.mode === 'places' && events.length === 1 ? '' : i + 1}</span>`,
         iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -16],
       });
       const links = [
         e.mapLink ? `<a href="${esc(e.mapLink)}" target="_blank" rel="noopener">Route</a>` : '',
         e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">Website</a>` : '',
       ].filter(Boolean).join(' · ');
-      const mk = L.marker([e.lat, e.lng], { icon, title: e.title })
+      const mk = L.marker([e.lat, e.lng], { icon, title: st ? `${e.title}: ${st.text}` : e.title, riseOnHover: true })
         .bindPopup(`<strong>${esc(e.title)}</strong><br>${e.start ? hoursLabel(e) : esc(e.address || '')}<br>${links}`)
         .addTo(m);
       mk.on('click', () => highlight(i, false));
@@ -128,7 +136,10 @@
   function highlight(i, fromList) {
     document.querySelectorAll('#list .card').forEach(c => c.classList.toggle('is-active', Number(c.dataset.i) === i));
     const mk = markers[i];
+    markers.forEach((m, j) => { if (m) m.setZIndexOffset(j === i ? 1000 : 0); });
     if (fromList && mk && map) {
+      // On phones the map is below the list
+      map.getContainer().scrollIntoView({ block: 'nearest', behavior: scrollBehavior() });
       map.panTo(mk.getLatLng());
       mk.openPopup();
     }
@@ -186,7 +197,11 @@
   // ---------- day, Heuriger and weekend pages ----------
   if (DATA.mode === 'day' || DATA.mode === 'places') {
     const events = DATA.events;
-    renderMap(events, events.map(() => null));
+    const states = events.map(e => (e.start ? status(e, e.start.slice(0, 10)) : null));
+    if (DATA.mode === 'day' && states.some(Boolean)) {
+      document.getElementById('list').innerHTML = events.map((e, i) => cardHTML(e, i, states[i])).join('');
+    }
+    renderMap(events, states);
     bindList();
     return;
   }
@@ -228,6 +243,8 @@
     if (active) strip.scrollLeft = active.offsetLeft - strip.clientWidth / 2 + active.clientWidth / 2;
   }
 
+  let shown = null; // selected day
+
   function renderDay(iso, push) {
     if (!days.includes(iso)) iso = todayISO;
     const d = parseDay(iso);
@@ -246,22 +263,26 @@
     label.textContent = (rel === 'Heute' || rel === 'Morgen') ? `${rel} · ${longDate(d)}` : longDate(d);
 
     if (n === 0) {
-      title.textContent = iso === todayISO ? "Heute hat kein Heuriger ausg'steckt" : "Kein Heuriger hat ausg'steckt";
+      title.textContent = iso === todayISO ? "Heute hat kein Heuriger ausg’steckt" : "Kein Heuriger hat ausg’steckt";
     } else {
       const when = iso === todayISO ? 'heute ' : iso === tomorrowISO ? 'morgen ' : '';
-      title.textContent = n === 1 ? `1 Heuriger hat ${when}ausg'steckt` : `${n} Heurige haben ${when}ausg'steckt`;
+      title.textContent = n === 1 ? `1 Heuriger hat ${when}ausg’steckt` : `${n} Heurige haben ${when}ausg’steckt`;
     }
 
     sub.innerHTML = '';
     if (iso === todayISO && n > 0) {
       const open = states.filter(s => s.cls === 'open').length;
+      const late = states.some(s => s.cls === 'late');
       const firstSoon = states.findIndex(s => s.cls === 'soon');
       if (open > 0) {
-        const text = open === n ? (n === 1 ? 'Hat jetzt offen' : 'Alle haben jetzt offen')
+        const until = hasEnd(events[0]) ? `, bis ${time(events[0].end)} Uhr` : '';
+        const text = open === n ? (n === 1 ? `Hat jetzt offen${until}` : 'Alle haben jetzt offen')
           : `${open} davon ${open === 1 ? 'hat' : 'haben'} jetzt offen`;
         sub.innerHTML = `<span class="live-dot" aria-hidden="true"></span>${text}`;
       } else if (firstSoon >= 0) {
         sub.textContent = `Der erste sperrt um ${time(events[firstSoon].start)} Uhr auf`;
+      } else if (late) {
+        sub.textContent = 'Um diese Zeit am besten kurz anrufen.';
       } else {
         sub.textContent = 'Für heute haben alle schon zugesperrt.';
       }
@@ -280,36 +301,40 @@
     renderMap(events, states);
     renderStrip(iso);
 
-    // Shareable link per day (today = plain URL)
-    if (push) history.replaceState(null, '', iso === todayISO ? location.pathname : `#${iso}`);
+    // Shareable link per day (today = plain URL); the back button returns to the previous day
+    if (push && iso !== shown) history.pushState(null, '', iso === todayISO ? location.pathname : `#${iso}`);
+    shown = iso;
   }
 
   function renderAll() {
     const ul = document.getElementById('all-list');
     if (!ul) return;
-    ul.innerHTML = DATA.heurigen.map(h => {
+    const rows = DATA.heurigen.map(h => {
       const next = DATA.events.find(e => {
         if (e.title !== h.title) return false;
         const iso = e.start.slice(0, 10);
         if (iso > todayISO) return true;
         if (iso < todayISO) return false;
         const st = status(e, iso);
-        return st.cls !== 'closed';
+        return st.cls === 'soon' || st.cls === 'open';
       });
-      let when = '<span class="all-none">derzeit keine Termine bekannt</span>';
-      if (next) {
-        const iso = next.start.slice(0, 10);
-        const d = parseDay(iso);
-        const st = status(next, iso);
-        const from = `ab ${time(next.start)}`;
-        const rel = iso === todayISO ? (st.cls === 'open' ? 'jetzt offen' : `heute ${from}`)
-          : iso === tomorrowISO ? `morgen ${from}`
-            : `${WD_SHORT[d.getDay()]}, ${shortDate(d)} ${from}`;
-        when = `<button type="button" class="all-next${iso === todayISO ? ' is-today' : ''}" data-day="${iso}">${rel}</button>`;
-      }
       const name = `<a href="${esc(h.page)}">${esc(h.title)}</a>`;
-      return `<li><span class="all-name">${name}</span>${when}</li>`;
-    }).join('');
+      if (!next) return { start: null, html: `<li>${name}</li>` };
+      const iso = next.start.slice(0, 10);
+      const d = parseDay(iso);
+      const st = status(next, iso);
+      const from = `ab ${time(next.start)}`;
+      const rel = iso === todayISO ? (st.cls === 'open' ? 'jetzt offen' : `heute ${from}`)
+        : iso === tomorrowISO ? `morgen ${from}`
+          : `${WD_SHORT[d.getDay()]}, ${shortDate(d)} ${from}`;
+      const when = `<button type="button" class="all-next${iso === todayISO ? ' is-today' : ''}" data-day="${iso}">${rel}</button>`;
+      return { start: next.start, html: `<li><span class="all-name">${name}</span>${when}</li>` };
+    });
+    // Next opening first; same order as in build_static_site.py
+    ul.innerHTML = rows.filter(x => x.start).sort((a, b) => a.start.localeCompare(b.start)).map(x => x.html).join('');
+    const none = rows.filter(x => !x.start);
+    document.getElementById('all-none').hidden = none.length === 0;
+    document.getElementById('all-none-list').innerHTML = none.map(x => x.html).join('');
   }
 
   // Any element with data-day selects that day
@@ -323,7 +348,13 @@
   });
 
   bindList();
-  const initial = location.hash.slice(1);
-  renderDay(/^\d{4}-\d{2}-\d{2}$/.test(initial) ? initial : todayISO, false);
+  const dayFromURL = () => {
+    const hash = location.hash.slice(1);
+    return /^\d{4}-\d{2}-\d{2}$/.test(hash) ? hash : todayISO;
+  };
+  window.addEventListener('popstate', () => {
+    if (!location.hash || dayFromURL() !== todayISO) renderDay(dayFromURL(), false);
+  });
+  renderDay(dayFromURL(), false);
   renderAll();
 })();

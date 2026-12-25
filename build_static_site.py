@@ -275,7 +275,7 @@ class HeurigenSiteGenerator:
         page = esc(event.get("page", ""))
         name = f'<a href="{page}">{title}</a>' if page else title
         route = f'<a class="btn" href="{map_link}" target="_blank" rel="noopener">Route</a>' if map_link else ""
-        website = f'<a class="btn btn-ghost" href="{url}" target="_blank" rel="noopener">Website</a>' if url else ""
+        website = f'<a class="card-web" href="{url}" target="_blank" rel="noopener">Website</a>' if url else ""
         return f"""
             <li class="card" data-i="{index}">
                 <span class="card-num" aria-hidden="true">{index + 1}</span>
@@ -359,7 +359,7 @@ class HeurigenSiteGenerator:
     <header class="site-header">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Dunkles Design einschalten" hidden></button>
         <a href="/" class="logo old-london">AusCheckt is</a>
-        <p class="tagline">Wo auscheckt is, wo ausg'steckt is.</p>
+        <p class="tagline">Wo auscheckt is, wo ausg’steckt is.</p>
         <nav class="site-nav" aria-label="Hauptnavigation">{nav}</nav>
     </header>"""
 
@@ -376,7 +376,7 @@ class HeurigenSiteGenerator:
     def generate_report_box(self) -> str:
         new_body = (
             "Hallo!\n\nIch möchte einen Heurigen in Stammersdorf melden:\n\n"
-            "Name:\nAdresse:\nWebsite:\nÖffnungszeiten / Ausg'steckt-Termine:\n\nDanke!"
+            "Name:\nAdresse:\nWebsite:\nÖffnungszeiten / Ausg’steckt-Termine:\n\nDanke!"
         )
         fix_body = "Hallo!\n\nAuf AusCheckt is stimmt etwas nicht:\n\nHeuriger:\nDatum:\nWas ist falsch:\n\nDanke!"
         new_btn = self.mail_link("Heurigen melden", "Neuer Heuriger für AusCheckt is", new_body, "Neuer Heuriger: ")
@@ -459,10 +459,10 @@ class HeurigenSiteGenerator:
     def count_headline(self, n: int, when: str = "") -> str:
         when = f"{when} " if when else ""
         if n == 0:
-            return f"Kein Heuriger hat {when}ausg'steckt"
+            return f"Kein Heuriger hat {when}ausg’steckt"
         if n == 1:
-            return f"1 Heuriger hat {when}ausg'steckt"
-        return f"{n} Heurige haben {when}ausg'steckt"
+            return f"1 Heuriger hat {when}ausg’steckt"
+        return f"{n} Heurige haben {when}ausg’steckt"
 
     # ---------------------------------------------------------------- pages
 
@@ -479,16 +479,17 @@ class HeurigenSiteGenerator:
         ]
 
         # "Next opening" list, rendered at build time (assets/app.js adds the live status)
-        all_items = []
+        all_items, none_items = [], []
         for h in heurigen:
             nxt = self.next_opening(events, h["key"])
             if nxt:
                 d = event_date(nxt)
                 when = "heute" if d == self.today else "morgen" if d == self.today + timedelta(days=1) else short_date(d)
                 info = f'<span class="all-next">{when} ab {nxt["start"][11:16]}</span>'
+                all_items.append((nxt["start"], f'                <li><span class="all-name"><a href="{h["page"]}">{esc(h["label"])}</a></span>{info}</li>'))
             else:
-                info = '<span class="all-none">derzeit keine Termine bekannt</span>'
-            all_items.append(f'                <li><span class="all-name"><a href="{h["page"]}">{esc(h["label"])}</a></span>{info}</li>')
+                none_items.append(f'<li><a href="{h["page"]}">{esc(h["label"])}</a></li>')
+        all_items = [item for _, item in sorted(all_items, key=lambda x: x[0])]
 
         feste_items = []
         for f in self.feste:
@@ -511,8 +512,8 @@ class HeurigenSiteGenerator:
             self.item_list_ld("Heurige und Buschenschanken in Stammersdorf", [h["key"] for h in heurigen]),
         ]
         head = self.generate_head(
-            "AusCheckt is – Welche Heurigen in Stammersdorf haben heute ausg'steckt?",
-            "Welche Heurigen in Stammersdorf haben heute ausg'steckt? Der Heurigenkalender zeigt Öffnungszeiten, Karte und Route aller Heurigen und Buschenschanken in Stammersdorf – Tag für Tag.",
+            "AusCheckt is – Welche Heurigen in Stammersdorf haben heute ausg’steckt?",
+            "Welche Heurigen in Stammersdorf haben heute ausg’steckt? Der Heurigenkalender zeigt Öffnungszeiten, Karte und Route aller Heurigen und Buschenschanken in Stammersdorf – Tag für Tag.",
             "/",
             self.json_ld(ld),
         )
@@ -534,6 +535,10 @@ class HeurigenSiteGenerator:
             <ul class="all-list" id="all-list">
 {chr(10).join(all_items)}
             </ul>
+            <div id="all-none"{'' if none_items else ' hidden'}>
+                <h3 class="all-none-title">Derzeit ohne bekannte Termine</h3>
+                <ul class="chip-links" id="all-none-list">{''.join(none_items)}</ul>
+            </div>
         </section>
 
         <section class="section" id="feste">
@@ -552,7 +557,7 @@ class HeurigenSiteGenerator:
             <h2>Warum AusCheckt is?</h2>
             <ul class="why-grid">
                 <li><strong>Eine Seite statt {len(heurigen)} Websites</strong><span>Alle Öffnungszeiten aus Stammersdorf an einem Ort – regelmäßig geprüft.</span></li>
-                <li><strong>Das Wochenende planen</strong><span>Tipp oben auf einen Tag und sieh sofort, wer am Samstag ausg'steckt hat.</span></li>
+                <li><strong>Das Wochenende planen</strong><span>Tipp oben auf einen Tag und sieh sofort, wer am Samstag ausg’steckt hat.</span></li>
                 <li><strong>Immer griffbereit</strong><span>Zum Startbildschirm hinzufügen – dann ist der Heurigenkalender nur einen Tipp entfernt.</span></li>
                 <li><strong>Frei &amp; offen</strong><span>Ohne Werbung, ohne Anmeldung, Open Source.</span></li>
             </ul>
@@ -562,8 +567,8 @@ class HeurigenSiteGenerator:
     def generate_faq(self) -> str:
         checked = f" Zuletzt geprüft am {self.last_checked}." if self.last_checked else ""
         faq = [
-            ("Was bedeutet „ausg'steckt“?",
-             "Hat ein Heuriger geöffnet, hängt er einen Buschen aus Föhrenzweigen über den Eingang – er hat „ausg'steckt“. "
+            ("Was bedeutet „ausg’steckt“?",
+             "Hat ein Heuriger geöffnet, hängt er einen Buschen aus Föhrenzweigen über den Eingang – er hat „ausg’steckt“. "
              "Viele Heurige und Buschenschanken haben nur zu bestimmten Zeiten im Jahr offen, deshalb wechseln die Öffnungszeiten oft von Woche zu Woche."),
             ("Was ist der Unterschied zwischen Heurigem und Buschenschank?",
              "In einer Buschenschank schenkt die Winzerfamilie ihren eigenen Wein aus, dazu gibt es vor allem kalte Speisen vom Buffet. "
@@ -572,7 +577,7 @@ class HeurigenSiteGenerator:
              "Am einfachsten mit den Straßenbahnlinien 30 und 31 bis zur Endstation Stammersdorf. Von dort sind die Stammersdorfer Kellergasse "
              "und die meisten Heurigen zu Fuß erreichbar. Bei jedem Heurigen findest du hier einen Link zur Route."),
             ("Haben die Heurigen in Stammersdorf auch im Winter offen?",
-             "Einige ja – im Advent haben mehrere Heurige bis kurz vor Weihnachten ausg'steckt, viele machen im Jänner und Februar Pause. "
+             "Einige ja – im Advent haben mehrere Heurige bis kurz vor Weihnachten ausg’steckt, viele machen im Jänner und Februar Pause. "
              "Im Kalender oben siehst du für jeden Tag, wer offen hat."),
             ("Wie aktuell sind die Öffnungszeiten?",
              "Die Termine stammen von den Websites der Heurigen und werden regelmäßig händisch geprüft." + checked +
@@ -600,18 +605,15 @@ class HeurigenSiteGenerator:
         </section>"""
 
     def generate_day_list_page(self, events: List[Dict[str, Any]], d: date, path: str, title: str,
-                               question: str, when: str, current: str, index: bool = True) -> str:
+                               when: str, current: str, index: bool = True) -> str:
         """List page for one day: /heute/, /morgen/ and the dated /day/ pages"""
         day_events = self.events_on(events, d)
         n = len(day_events)
-        if n:
-            sub = f"{n} {'Heuriger' if n == 1 else 'Heurige'} in Stammersdorf {'hat' if n == 1 else 'haben'} {when} ausg'steckt."
-        else:
-            sub = "Laut unseren Daten hat an diesem Tag kein Heuriger in Stammersdorf offen."
+        sub = "Heurigenkalender für Stammersdorf"
         empty = 'Schau im <a href="/">Kalender</a> nach, wann wieder Heurige offen haben.'
         head = self.generate_head(
             title,
-            f"Welche Heurigen in Stammersdorf haben {when} ({long_date(d)}) ausg'steckt? Öffnungszeiten, Karte und Route zu allen offenen Heurigen und Buschenschanken.",
+            f"Welche Heurigen in Stammersdorf haben {when} ({long_date(d)}) ausg’steckt? Öffnungszeiten, Karte und Route zu allen offenen Heurigen und Buschenschanken.",
             path,
             self.json_ld(self.item_list_ld(f"Heurige in Stammersdorf am {long_date(d)}", [e["heurigen_key"] for e in day_events])) if n else "",
             index=index,
@@ -620,7 +622,7 @@ class HeurigenSiteGenerator:
         hero = f"""
         <section class="answer">
             <p class="eyebrow">{long_date(d)}</p>
-            <h1 class="answer-title">{question}</h1>
+            <h1 class="answer-title">{self.count_headline(n, when)}</h1>
             <p class="answer-sub">{sub}</p>
         </section>"""
         body = f"""
@@ -652,12 +654,13 @@ class HeurigenSiteGenerator:
                         <h3 class="card-title"><a href="{e['page']}">{esc(e['title'])}</a></h3>
                         <p class="card-hours">{hours_label(e)}</p>
                     </div>
+                    <div class="card-actions"><a class="btn" href="{esc(e['mapLink'])}" target="_blank" rel="noopener">Route</a></div>
                 </li>"""
                     for e in day_events
                 )
                 content = f'<ol class="cards" id="list-{d.isoformat()}">\n{rows}\n            </ol>'
             else:
-                content = '<p class="empty">Kein Heuriger hat ausg\'steckt.</p>'
+                content = '<p class="empty">Kein Heuriger hat ausg’steckt.</p>'
             sections.append(f"""            <section class="weekend-day">
                 <h2>{WEEKDAYS[d.weekday()]}, {d.day}. {MONTHS[d.month - 1]} <span class="weekend-count">{len(day_events)}</span></h2>
                 {content}
@@ -674,15 +677,15 @@ class HeurigenSiteGenerator:
         ]
         head = self.generate_head(
             "Heurigen in Stammersdorf am Wochenende – AusCheckt is",
-            f"Welche Heurigen in Stammersdorf haben am Wochenende ({span}) ausg'steckt? Alle offenen Heurigen und Buschenschanken für Freitag, Samstag und Sonntag mit Öffnungszeiten und Karte.",
+            f"Welche Heurigen in Stammersdorf haben am Wochenende ({span}) ausg’steckt? Alle offenen Heurigen und Buschenschanken für Freitag, Samstag und Sonntag mit Öffnungszeiten und Karte.",
             "/wochenende/",
             self.json_ld(self.item_list_ld(f"Heurige in Stammersdorf am Wochenende {span}", keys)) if keys else "",
         )
         hero = f"""
         <section class="answer">
             <p class="eyebrow">Wochenende · {span}</p>
-            <h1 class="answer-title">Welche Heurigen haben am Wochenende offen?</h1>
-            <p class="answer-sub">{n} {'Heuriger' if n == 1 else 'Heurige'} in Stammersdorf {'hat' if n == 1 else 'haben'} an diesem Wochenende ausg'steckt.</p>
+            <h1 class="answer-title">{self.count_headline(n, "am Wochenende")}</h1>
+            <p class="answer-sub">Heurigenkalender für Stammersdorf</p>
         </section>"""
         body = f"""
         <div class="layout">
@@ -699,24 +702,25 @@ class HeurigenSiteGenerator:
         upcoming = [e for e in events if e["heurigen_key"] == h["key"] and e["start"][:10] >= today]
         name = esc(h["label"])
         address = esc(self.full_address(h))
+        later_html = ""
 
         if upcoming:
             nxt = upcoming[0]
             d = event_date(nxt)
             if d == self.today:
-                status = f"Heute ausg'steckt: {hours_label(nxt)}"
+                status = f"Heute ausg’steckt: {hours_label(nxt)}"
             elif d == self.today + timedelta(days=1):
-                status = f"Nächstes Mal ausg'steckt: morgen, {long_date(d, year=False)}, {hours_label(nxt)}"
+                status = f"Nächstes Mal ausg’steckt: morgen, {long_date(d, year=False)}, {hours_label(nxt)}"
             else:
-                status = f"Nächstes Mal ausg'steckt: {long_date(d, year=False)}, {hours_label(nxt)}"
+                status = f"Nächstes Mal ausg’steckt: {long_date(d, year=False)}, {hours_label(nxt)}"
 
             # Upcoming dates grouped by month
             months = {}
             for e in upcoming:
                 ed = event_date(e)
                 months.setdefault((ed.year, ed.month), []).append(e)
-            groups = []
-            for (y, m), evs in months.items():
+            groups, later = [], []
+            for i, ((y, m), evs) in enumerate(months.items()):
                 today_attr = ' class="is-today"'
                 rows = "\n".join(
                     f'                    <li{today_attr if e["start"][:10] == today else ""}>'
@@ -724,20 +728,31 @@ class HeurigenSiteGenerator:
                     f'<span class="date-hours">{hours_label(e)}</span></li>'
                     for e in evs
                 )
-                groups.append(f"""            <div class="month">
-                <h3>{MONTHS[m - 1]} {y}</h3>
-                <ul class="date-list">
+                date_list = f"""<ul class="date-list">
 {rows}
-                </ul>
+                </ul>"""
+                # The next two months are open, later ones can be unfolded
+                if i < 2:
+                    groups.append(f"""            <div class="month">
+                <h3>{MONTHS[m - 1]} {y}</h3>
+                {date_list}
             </div>""")
+                else:
+                    count = f"{len(evs)} {'Termin' if len(evs) == 1 else 'Termine'}"
+                    later.append(f"""            <details class="month-later">
+                <summary>{MONTHS[m - 1]} {y} <span>{count}</span></summary>
+                {date_list}
+            </details>""")
             dates_html = "\n".join(groups)
+            if later:
+                later_html = '\n        <div class="months-later">\n' + "\n".join(later) + "\n        </div>"
             description = (f"{h['label']} in Stammersdorf ({self.full_address(h)}): {status}. "
-                           f"Alle kommenden ausg'steckt-Termine, Öffnungszeiten, Karte und Route.")
+                           f"Alle kommenden ausg’steckt-Termine, Öffnungszeiten, Karte und Route.")
         else:
             status = "Derzeit sind keine Termine bekannt."
-            dates_html = '            <p class="empty">Derzeit sind keine kommenden Termine bekannt. Schau auf der Website des Heurigen nach oder melde uns neue Termine.</p>'
+            dates_html = '            <p class="empty">Schau auf der Website des Heurigen nach oder sieh dir an, <a href="/heute/">wer heute ausg’steckt hat</a>.</p>'
             description = (f"{h['label']} in Stammersdorf ({self.full_address(h)}): Öffnungszeiten, "
-                           f"ausg'steckt-Termine, Karte und Route.")
+                           f"ausg’steckt-Termine, Karte und Route.")
 
         photo = self.photos["heurige"].get(h["key"])
         map_html = '<div class="map-wrap"><div id="map" class="map-small" role="region" aria-label="Karte"></div></div>'
@@ -755,10 +770,15 @@ class HeurigenSiteGenerator:
             dates_html = f"""            <div class="months">
 {dates_html}
             </div>"""
+            if later_html:
+                dates_html = f'<div class="dates-split">\n{dates_html}{later_html}\n            </div>'
+                later_html = ""
 
         status_cls = " is-today" if upcoming and upcoming[0]["start"][:10] == today else ""
-        website = f'<a class="btn btn-ghost" href="{esc(h["website"])}" target="_blank" rel="noopener">Website</a>' if h.get("website") else ""
-        route = f'<a class="btn" href="{esc(h["location"])}" target="_blank" rel="noopener">Route</a>' if h.get("location") else ""
+        # Without dates the website is the next step, otherwise the route
+        site_css, route_css = ("btn btn-ghost", "btn") if upcoming or not h.get("website") else ("btn", "btn btn-ghost")
+        website = f'<a class="{site_css}" href="{esc(h["website"])}" target="_blank" rel="noopener">Website</a>' if h.get("website") else ""
+        route = f'<a class="{route_css}" href="{esc(h["location"])}" target="_blank" rel="noopener">Route</a>' if h.get("location") else ""
         others = " ".join(
             f'<a href="{o["page"]}">{esc(o["label"])}</a>'
             for o in sorted(self.heurigen_master.values(), key=lambda o: o["label"].lower()) if o["key"] != h["key"]
@@ -784,14 +804,14 @@ class HeurigenSiteGenerator:
                 <h1 class="place-title">{name}</h1>
                 <p class="place-address">Heuriger in Stammersdorf · {address}</p>
                 <p class="place-status{status_cls}">{esc(status)}</p>
-                <div class="card-actions">{route}{website}</div>
+                <div class="place-actions">{route + website if upcoming else website + route}</div>
             </section>
             {aside}
         </div>
 
         <section class="section">
-            <h2>Ausg'steckt-Termine</h2>
-{dates_html}
+            <h2>Ausg’steckt-Termine</h2>
+{dates_html}{later_html}
         </section>
 
         <section class="section">
@@ -874,7 +894,7 @@ class HeurigenSiteGenerator:
         </section>
         <section class="section prose">
             <p>{esc(fest['description'])}</p>
-            <p>Auch abseits der Feste haben in Stammersdorf viele Heurige offen – <a href="/heute/">wer heute ausg'steckt hat</a>, siehst du im Heurigenkalender.</p>
+            <p>Auch abseits der Feste haben in Stammersdorf viele Heurige offen – <a href="/heute/">wer heute ausg’steckt hat</a>, siehst du im Heurigenkalender.</p>
         </section>{open_html}"""
         return self.page(head, body, None, leaflet=False)
 
@@ -883,7 +903,7 @@ class HeurigenSiteGenerator:
                                   "Diese Seite gibt es nicht (mehr).", "/404.html", index=False)
         hero = """
         <section class="answer">
-            <h1 class="answer-title">Hier hat niemand ausg'steckt.</h1>
+            <h1 class="answer-title">Hier hat niemand ausg’steckt.</h1>
             <p class="answer-sub">Diese Seite gibt es nicht (mehr) – vielleicht war es ein vergangener Tag.</p>
         </section>"""
         body = """
@@ -951,10 +971,10 @@ class HeurigenSiteGenerator:
 
         self.write("heute/index.html", self.generate_day_list_page(
             events, today, "/heute/", "Heurigen in Stammersdorf heute geöffnet – AusCheckt is",
-            "Welche Heurigen haben heute ausg'steckt?", "heute", "/heute/"))
+            "heute", "/heute/"))
         self.write("morgen/index.html", self.generate_day_list_page(
             events, tomorrow, "/morgen/", "Heurigen in Stammersdorf morgen geöffnet – AusCheckt is",
-            "Welche Heurigen haben morgen ausg'steckt?", "morgen", "/morgen/"))
+            "morgen", "/morgen/"))
         self.write("wochenende/index.html", self.generate_weekend_page(events))
         sitemap += [("/heute/", "daily", "0.9", True), ("/morgen/", "daily", "0.8", True),
                     ("/wochenende/", "daily", "0.9", True)]
@@ -982,7 +1002,6 @@ class HeurigenSiteGenerator:
             label = long_date(d)
             self.write(f"day/{d.isoformat()}.html", self.generate_day_list_page(
                 events, d, f"/day/{d.isoformat()}.html", f"Heurigen in Stammersdorf am {label} – AusCheckt is",
-                f"Welche Heurigen haben am {WEEKDAYS[d.weekday()]}, {d.day}. {MONTHS[d.month - 1]} ausg'steckt?",
                 f"am {WEEKDAYS[d.weekday()]}", "", index=False))
             d += timedelta(days=1)
             count += 1
