@@ -1,0 +1,3 @@
+# The Impeccable skill's launchers break if Git changes their line endings
+.claude/skills/impeccable/scripts/impeccable text eol=lf
+.claude/skills/impeccable/scripts/impeccable.cmd text eol=crlf
