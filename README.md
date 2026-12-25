@@ -215,6 +215,21 @@ cd generated && python3 -m http.server 8000
 - To add a festival date, add `{"start": ..., "end": ...}` to `input/feste.json`
   (`YYYY-MM-DDTHH:MM:SS`, or just `YYYY-MM-DD` if the times are unknown).
 
+## Design skill for Claude Code
+
+[Impeccable](https://github.com/pbakaus/impeccable) 4.13.21 (Apache 2.0) is included unmodified in
+`.claude/skills/impeccable/`, with its `LICENSE` and `NOTICE.md`. It is a tool for working on the
+design and is not part of the generated site.
+
+- Use it in Claude Code with `/impeccable`, for example `/impeccable critique the start page`.
+  `/impeccable init` records what the site is for in `PRODUCT.md`.
+- On first use it downloads its engine (about 30 MB) from the project's GitHub releases into
+  `~/.impeccable/` and verifies the checksum. It also checks for updates once a day
+  (`IMPECCABLE_NO_UPDATE_CHECK=1` turns that off).
+- The optional hook that checks every UI edit automatically is not set up.
+- To update, replace the folder with `.claude/skills/impeccable` from a newer `skill-v*` tag and
+  copy `LICENSE` and `NOTICE.md` again.
+
 ## Icons
 
 Wine opener icon: https://www.svgrepo.com/svg/479849/wine-opener-1
