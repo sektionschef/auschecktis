@@ -24,7 +24,7 @@
         "website": "https://www.bernreiter.at/",
         "address": "Luckenholzgasse 31",
         "link_opening_hours_page": "https://www.bernreiter.at/#marillengartl",
-        "comment": "Dieser Heuriger hat immer Samstag, Sonntag und Feiertag geöffnet, ab 12 Uhr bis 22 Uhr.",
+        "comment": "Dieser Heuriger hat immer Samstag, Sonntag und Feiertag geöffnet, ab 12 Uhr bis 22 Uhr. Ausnahme: In der Winterpause geschlossen, hier gilt die Website (Stand Dezember 2026: Winterpause bis Frühjahr 2027).",
         "location": "https://maps.app.goo.gl/b5X7Qv3eLyCFCnnx6",
         "lat": 48.306453,
         "lng": 16.413757
@@ -94,7 +94,7 @@
         "website": "https://www.weingutklager.at/",
         "address": "Stammersdorfer Straße 14",
         "link_opening_hours_page": "",
-        "comment": "hier ist ein genauer Plan als pdf lokal gespeichert: input/WeingutKlager_2026_105x74mm_final.pdf",
+        "comment": "hier ist ein genauer Plan als pdf lokal gespeichert: für 2026 input/WeingutKlager_2026_105x74mm_final.pdf, für 2027 input/WeingutKlager_2027_Online.pdf",
         "location": "https://maps.app.goo.gl/kFDSYZwJ7ZJjXGkW8",
         "lat": 48.302043,
         "lng": 16.408253

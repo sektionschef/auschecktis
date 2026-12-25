@@ -54,7 +54,7 @@ input/
   heurigen_list.json               master metadata for every Heuriger
   austrian_public_holidays_<year>.json
   prompt.md                        instructions for updating data/ (see below)
-  WeingutKlager_2026_*.pdf         Klager's printed calendar (source for data/klager.json, see its comment)
+  WeingutKlager_<year>_*.pdf       Klager's printed calendars (source for data/klager.json, see its comment)
   assets/                          static assets copied verbatim into generated/ (CSS, icons, CNAME, favicons, fonts)
     custom.css                     all page styles (light + dark mode), no CSS framework
     app.js                         day strip, live "jetzt offen" status, list + map, next-opening overview
@@ -148,8 +148,8 @@ Key rules from `input/prompt.md`:
 - **Zum Gustl**: closed until further notice according to the website (December 2026).
 - **Bernreiters Marillengartl**: takes a winter break. The website announces the reopening
   for spring 2027, so no dates are entered until then.
-- **Gerhard Klager**: the 2027 calendar is a PDF on the website. The 2027 entries come from the
-  website text and leave out holidays and year-end days that fall on a Tuesday or Wednesday.
+- **Gerhard Klager**: the printed calendars in `input/` are the source. Tuesday and Wednesday are
+  rest days except on public holidays.
 - **Dornröschenkeller** — the own domain is offline; dates come from the wienerwein.at
   profile.
 - Many Buschenschanken close at short notice in bad weather (Bartholomäus Hütte,
