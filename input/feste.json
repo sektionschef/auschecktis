@@ -2,10 +2,14 @@
     {
         "slug": "mailuefterl",
         "name": "Mailüfterl",
-        "description": "Das Frühlingsfest in der Stammersdorfer Kellergasse: Anfang Mai öffnen die Weinkeller und Buschenschanken entlang der Kellergasse, dazu gibt es Musik, Kulinarik und Programm für Familien.",
+        "description": "Das Frühlingsfest in der Stammersdorfer Kellergasse: Im Mai öffnen die Weinkeller und Buschenschanken entlang der Kellergasse, dazu gibt es Musik, Kulinarik und Programm für Familien.",
         "location": "Stammersdorfer Kellergasse",
+        "website": "https://www.volxfest.at/",
+        "link_dates_page": "https://www.volxfest.at/",
+        "comment": "Die Termine stehen in der Terminübersicht auf der Startseite von VolXFest. Die Detailseite des Fests wird später aktualisiert (Stand Dezember 2026: dort noch kein Termin 2027).",
         "dates": [
-            {"start": "2026-05-02T13:00:00", "end": "2026-05-03T22:00:00"}
+            {"start": "2026-05-02T13:00:00", "end": "2026-05-03T22:00:00"},
+            {"start": "2027-05-22", "end": "2027-05-23", "source": "https://www.volxfest.at/", "checked": "2026-12-26"}
         ]
     },
     {
@@ -13,8 +17,12 @@
         "name": "Stammersdorfer Weintage",
         "description": "Ende August wird die Stammersdorfer Straße zur Festmeile. Herzstück ist das Weindorf, in dem Winzer:innen aus Stammersdorf, Strebersdorf und Jedlersdorf ihre Weine ausschenken.",
         "location": "Stammersdorfer Straße",
+        "website": "https://www.volxfest.at/",
+        "link_dates_page": "https://www.volxfest.at/",
+        "comment": "Quelle wie beim Mailüfterl: Terminübersicht auf der Startseite von VolXFest.",
         "dates": [
-            {"start": "2026-08-29T13:00:00", "end": "2026-08-30T23:00:00"}
+            {"start": "2026-08-29T13:00:00", "end": "2026-08-30T23:00:00"},
+            {"start": "2027-08-28", "end": "2027-08-29", "source": "https://www.volxfest.at/", "checked": "2026-12-26"}
         ]
     },
     {
@@ -22,6 +30,9 @@
         "name": "Wiener Weinwandertag",
         "description": "Beim Wiener Weinwandertag führt eine Route durch die Weingärten von Stammersdorf und Strebersdorf. Entlang des Weges schenken Heurige und Buschenschanken aus.",
         "location": "Weingärten Stammersdorf und Strebersdorf",
+        "website": "https://www.wien.gv.at/veranstaltungen/weinwandertag",
+        "link_dates_page": "https://www.wien.info/de/essen-trinken/wiener-wein-heurige/weinwandertag-365026",
+        "comment": "Veranstaltet von der Stadt Wien, üblicherweise am letzten Septemberwochenende. Stand Dezember 2026: Termin 2027 noch nicht veröffentlicht. Termine auf Eventportalen ohne Beleg der Stadt Wien nicht übernehmen.",
         "dates": [
             {"start": "2026-09-26", "end": "2026-09-27"}
         ]
@@ -31,8 +42,12 @@
         "name": "Stürmische Tage",
         "description": "Das Kellergassenfest zur Sturmzeit Anfang Oktober: Sturm, Maroni und junger Wein in den Kellern und Buschenschanken der Stammersdorfer Kellergasse.",
         "location": "Stammersdorfer Kellergasse",
+        "website": "https://www.volxfest.at/",
+        "link_dates_page": "https://www.volxfest.at/",
+        "comment": "Quelle wie beim Mailüfterl: Terminübersicht auf der Startseite von VolXFest.",
         "dates": [
-            {"start": "2026-10-03T13:00:00", "end": "2026-10-04T22:00:00"}
+            {"start": "2026-10-03T13:00:00", "end": "2026-10-04T22:00:00"},
+            {"start": "2027-10-02", "end": "2027-10-03", "source": "https://www.volxfest.at/", "checked": "2026-12-26"}
         ]
     }
 ]

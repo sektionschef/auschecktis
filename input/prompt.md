@@ -72,3 +72,17 @@ Wichtige Anweisungen
 * Öffnungszeiten, die in der Vergangenheit lagen, sind irrelevant. Bitte nur zukünftige Öffnungszeiten berücksichtigen.
 * Beim Aktualisieren ersetzt du nur die Einträge im angefragten Zeitraum. Einträge außerhalb des Zeitraums bleiben unverändert. Wenn du eine Datei vollständig ersetzt, lege die alte Version vorher in **data/archive/** ab.
 * Wenn eine Website keine Termine für den angefragten Zeitraum nennt, erfinde keine. Lass den Zeitraum leer und melde das dem Benutzer.
+
+## Feste
+
+Die Feste in Stammersdorf (z. B. Mailüfterl, Stammersdorfer Weintage) sind eine eigene Kategorie. Sie stehen in **input/feste.json** und gehören nicht in **input/heurigen_list.json** oder in den Ordner **data**, sonst erscheinen sie als Heurige.
+
+Prüfe bei jeder Aktualisierung der Öffnungszeiten auch die Termine aller Feste, auch wenn nur einzelne Heurige angefragt sind:
+
+* Lies zuerst das **comment** Feld des Fests.
+* Suche den nächsten Termin auf der Seite unter **link_dates_page**. Vergleiche ihn auch dann, wenn schon ein Termin eingetragen ist, denn Feste werden manchmal verschoben oder abgesagt.
+* Trage neue Termine unter **dates** ein, mit **start** und **end** (erster und letzter Tag). Bei veröffentlichten Uhrzeiten verwende das Format `YYYY-MM-DDTHH:MM:SS`, sonst nur `YYYY-MM-DD`. Die Regeln für fehlende Uhrzeiten bei Heurigen (18 Uhr, 23:59 Uhr) gelten hier nicht.
+* Gib bei jedem neuen oder erneut geprüften Termin unter **source** die Seite an, auf der er steht, und unter **checked** das Datum der Prüfung.
+* Leite keine Termine aus Vorjahren ab. Ist noch kein Termin veröffentlicht, trage nichts ein und melde es dem Benutzer.
+* Vergangene Termine bleiben stehen, weil die Seite den letzten Termin anzeigt.
+* Ist die Seite nicht erreichbar oder widerspricht sie einer anderen Quelle des Veranstalters, melde das dem Benutzer.
