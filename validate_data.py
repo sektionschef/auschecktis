@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Sanity checks for input/heurigen_list.json and data/*.json.
+Sanity checks for input/heurigen_list.json, input/feste.json and data/*.json.
 Exits with status 1 if any error is found, so the build/deploy stops.
 """
 
@@ -11,10 +11,48 @@ from datetime import datetime
 
 REQUIRED_MASTER_FIELDS = ["label", "website", "address", "link_opening_hours_page", "comment", "location", "lat", "lng"]
 REQUIRED_EVENT_FIELDS = ["title", "start", "end"]
+REQUIRED_FEST_FIELDS = ["slug", "name", "description", "location", "website", "link_dates_page", "comment", "dates"]
+
+
+def validate_feste(base_dir: str) -> list:
+    """Festivals may last several days, and their dates may have no times yet"""
+    try:
+        with open(os.path.join(base_dir, "input", "feste.json"), encoding="utf-8") as f:
+            feste = json.load(f)
+    except Exception as e:
+        return [f"input/feste.json: {e}"]
+
+    errors = []
+    slugs = set()
+    for i, fest in enumerate(feste):
+        where = f"feste.json [{fest.get('slug', f'#{i}')}]"
+        missing = [f for f in REQUIRED_FEST_FIELDS if f not in fest]
+        if missing:
+            errors.append(f"{where}: fields missing: {', '.join(missing)}")
+            continue
+        if fest["slug"] in slugs:
+            errors.append(f"{where}: duplicate slug")
+        slugs.add(fest["slug"])
+
+        seen = set()
+        for d in fest["dates"]:
+            try:
+                start, end = datetime.fromisoformat(d["start"]), datetime.fromisoformat(d["end"])
+            except (KeyError, ValueError) as e:
+                errors.append(f"{where}: invalid or missing date ({e})")
+                continue
+            if len(d["start"]) != len(d["end"]):
+                errors.append(f"{where} {d['start']}: give times for both start and end, or for neither")
+            if end < start:
+                errors.append(f"{where} {d['start']}: end is before start")
+            if start.date() in seen:
+                errors.append(f"{where} {d['start']}: duplicate date")
+            seen.add(start.date())
+    return errors
 
 
 def validate(base_dir: str = ".") -> list:
-    errors = []
+    errors = validate_feste(base_dir)
     data_dir = os.path.join(base_dir, "data")
 
     try:

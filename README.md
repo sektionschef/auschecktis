@@ -45,7 +45,7 @@ generated/                 final static site (index page, /day/YYYY-MM-DD.html p
   "ab 14:00 Uhr" when the end is unknown (stored as `23:59`).
 - `validate_data.py` checks `heurigen_list.json` and all `data/*.json` files (valid JSON,
   required fields, title = label, end after start on the same day, no duplicates, a data
-  file for every Heuriger). `build.sh` runs it first, so a broken file stops the deploy.
+  file for every Heuriger), and `feste.json` (required fields, valid dates, no duplicates). `build.sh` runs it first, so a broken file stops the deploy.
 
 ## Project structure
 
@@ -59,7 +59,7 @@ input/
   assets/                          static assets copied verbatim into generated/ (CSS, icons, CNAME, favicons, fonts)
     custom.css                     all page styles (light + dark mode), no CSS framework
     app.js                         day strip, live "jetzt offen" status, list + map, next-opening overview
-  feste.json                       Kellergasse festivals (name, description, dates) for /feste/<slug>/
+  feste.json                       festivals, separate from the Heurigen (name, sources, dates) for /feste/<slug>/
   photos.json                      which photo goes where, with sizes and alt text (see "Photos")
   qr_codes/                        printable QR-code flyer (index.html + SVG)
 data/
@@ -134,6 +134,33 @@ convert original.jpg -auto-orient -resize 1200x630^ -gravity center -extent 1200
 One JSON array per file, one object per opening-hours slot. `start`/`end` are local
 Europe/Vienna datetimes.
 
+### `input/feste.json` entry
+
+Festivals are a category of their own and never go into `heurigen_list.json` or `data/`.
+
+```json
+{
+    "slug": "mailuefterl",
+    "name": "Mailüfterl",
+    "description": "...",
+    "location": "Stammersdorfer Kellergasse",
+    "website": "https://www.volxfest.at/",
+    "link_dates_page": "https://www.volxfest.at/",
+    "comment": "...",
+    "dates": [
+        {"start": "2027-05-22", "end": "2027-05-23", "source": "https://www.volxfest.at/", "checked": "2026-12-26"}
+    ]
+}
+```
+
+- `link_dates_page` is the page to check for new dates, `comment` holds hints for the check.
+- `start`/`end` are the first and last day: `YYYY-MM-DDTHH:MM:SS`, or just `YYYY-MM-DD` if
+  the times are not published yet.
+- `source` is the page the date was found on, `checked` the day it was last confirmed there.
+  Dates from before December 2026 have neither.
+- `website`, `link_dates_page`, `comment`, `source` and `checked` are for maintenance only and
+  are not shown on the site.
+
 ## Updating opening-hours data
 
 Opening hours are **not** scraped automatically. Instead, refresh a Heuriger's data by handing an LLM the instructions
@@ -153,6 +180,8 @@ Key rules from `input/prompt.md`:
 - Match German month abbreviations (`Jän`, `März`, …) and cross-check public holidays
   against `input/austrian_public_holidays_<year>.json`.
 - Only future opening hours matter; only replace entries within the requested period.
+- Every refresh also checks the festival dates in `input/feste.json` against each festival's
+  `link_dates_page`.
 - If a page 404s or is unreachable, or lists no dates for the period, report it instead of
   guessing.
 
@@ -235,8 +264,7 @@ cd generated && python3 -m http.server 8000
   Heuriger pages; Heuriger and festival pages have a `BreadcrumbList`.
 - `Event` is **only** used for festivals with an upcoming date. Opening hours are not
   marked up as events — Google's guidelines forbid "business hours as events".
-- To add a festival date, add `{"start": ..., "end": ...}` to `input/feste.json`
-  (`YYYY-MM-DDTHH:MM:SS`, or just `YYYY-MM-DD` if the times are unknown).
+- To add a festival date, see the `input/feste.json` schema above.
 
 ## Design skill for Claude Code
 
