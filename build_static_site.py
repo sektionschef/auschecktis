@@ -26,6 +26,8 @@ DAYS_AHEAD = 14
 CONTACT_EMAIL = "the.stevee@gmail.com"
 GITHUB_REPO = "https://github.com/sektionschef/auschecktis"
 
+SUBTITLE = "Heurige und Buschenschanken in Stammersdorf, 1210 Wien"
+
 WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
 WD_SHORT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 SCHEMA_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -454,7 +456,7 @@ class HeurigenSiteGenerator:
             return f'\n        <p class="empty">{empty_text}</p>'
         cards = "\n".join(self.generate_event_html(e, i) for i, e in enumerate(day_events))
         return f"""
-        <h2 class="sr-only">Liste und Karte</h2>
+        <h2 class="sr-only">Geöffnete Heurige: Liste und Karte</h2>
         <div class="layout{'' if day_events else ' is-empty'}">
             <ol class="cards" id="list">{cards}
             </ol>
@@ -468,6 +470,11 @@ class HeurigenSiteGenerator:
         if n == 1:
             return f"1 Heuriger hat {when}ausg’steckt"
         return f"{n} Heurige haben {when}ausg’steckt"
+
+    def explain_ausgsteckt(self) -> str:
+        """For visitors who do not know the word; names no day, so it fits every list page"""
+        return ('<p class="more-link word-hint">Ausg’steckt heißt geöffnet: Hängt der Föhrenbuschen über dem Eingang, '
+                'hat der Heurige offen. <a href="/#faq">Mehr dazu</a></p>')
 
     # ---------------------------------------------------------------- pages
 
@@ -511,14 +518,15 @@ class HeurigenSiteGenerator:
                 "@type": "WebSite",
                 "name": "AusCheckt is",
                 "alternateName": "Heurigenkalender Stammersdorf",
+                "description": "Öffnungszeiten der Heurigen und Buschenschanken in Stammersdorf, Wien-Floridsdorf (1210 Wien)",
                 "url": f"{BASE_URL}/",
                 "inLanguage": "de-AT",
             },
             self.item_list_ld("Heurige und Buschenschanken in Stammersdorf", [h["key"] for h in heurigen]),
         ]
         head = self.generate_head(
-            "AusCheckt is – Welche Heurigen in Stammersdorf haben heute ausg’steckt?",
-            "Welche Heurigen in Stammersdorf haben heute ausg’steckt? Der Heurigenkalender zeigt Öffnungszeiten, Karte und Route aller Heurigen und Buschenschanken in Stammersdorf – Tag für Tag.",
+            "Heurige in Stammersdorf: heute offen & alle Termine | AusCheckt is",
+            "Welcher Heurige in Stammersdorf (1210 Wien) hat heute geöffnet, wer hat am Wochenende ausg’steckt? Öffnungszeiten, Karte und Route aller Heurigen und Buschenschanken im Ort.",
             "/",
             self.json_ld(ld),
         )
@@ -528,7 +536,7 @@ class HeurigenSiteGenerator:
         <section class="answer" aria-live="polite">
             <p class="eyebrow" id="day-label">Heute · {long_date(self.today, year=False)}</p>
             <h1 class="answer-title" id="day-title">{self.count_headline(len(today_events), "heute")}</h1>
-            <p class="answer-sub" id="day-sub">Heurigenkalender für Stammersdorf</p>
+            <p class="answer-sub" id="day-sub">{SUBTITLE}</p>
         </section>"""
         body = f"""
         <nav class="day-strip" id="day-strip" aria-label="Tag auswählen"></nav>
@@ -572,8 +580,11 @@ class HeurigenSiteGenerator:
     def generate_faq(self) -> str:
         checked = f" Zuletzt geprüft am {self.last_checked}." if self.last_checked else ""
         faq = [
+            ("Welche Heurigen in Stammersdorf haben heute geöffnet?",
+             "Das steht ganz oben auf dieser Seite, mit Öffnungszeiten und Karte. Tippst du auf einen anderen Tag, "
+             "siehst du, welcher Heurige morgen oder am Wochenende offen hat."),
             ("Was bedeutet „ausg’steckt“?",
-             "Hat ein Heuriger geöffnet, hängt er einen Buschen aus Föhrenzweigen über den Eingang – er hat „ausg’steckt“. "
+             "Hat ein Heuriger geöffnet, hängt er einen Buschen aus Föhrenzweigen über den Eingang – er hat „ausg’steckt“. Oft liest man auch „ausgesteckt“ oder „ausgsteckt“. "
              "Viele Heurige und Buschenschanken haben nur zu bestimmten Zeiten im Jahr offen, deshalb wechseln die Öffnungszeiten oft von Woche zu Woche."),
             ("Was ist der Unterschied zwischen Heurigem und Buschenschank?",
              "In einer Buschenschank schenkt die Winzerfamilie ihren eigenen Wein aus, dazu gibt es vor allem kalte Speisen vom Buffet. "
@@ -597,7 +608,7 @@ class HeurigenSiteGenerator:
         )
         return f"""<section class="section faq" id="faq">
             <h2>Häufige Fragen zum Heurigen in Stammersdorf</h2>
-            <p class="section-lead">AusCheckt is ist der Heurigenkalender für Stammersdorf und die Stammersdorfer Kellergasse in Floridsdorf, dem 21. Bezirk von Wien.</p>
+            <p class="section-lead">AusCheckt is ist der Heurigenkalender für Stammersdorf und die Stammersdorfer Kellergasse in Floridsdorf, dem 21. Bezirk von Wien (1210).</p>
             <div class="faq-layout">
                 <div>
 {items}
@@ -615,11 +626,12 @@ class HeurigenSiteGenerator:
         `offset` (days after today) marks a page that always shows the current day."""
         day_events = self.events_on(events, d)
         n = len(day_events)
-        sub = "Heurigenkalender für Stammersdorf"
         empty = 'Schau im <a href="/">Kalender</a> nach, wann wieder Heurige offen haben.'
+        # No date on /heute/ and /morgen/: app.js moves the day on, but not the description
+        day_text = when if offset is not None else f"{when} ({long_date(d)})"
         head = self.generate_head(
             title,
-            f"Welche Heurigen in Stammersdorf haben {when} ({long_date(d)}) ausg’steckt? Öffnungszeiten, Karte und Route zu allen offenen Heurigen und Buschenschanken.",
+            f"Welche Heurigen in Stammersdorf (1210 Wien) haben {day_text} geöffnet? Alle Heurigen und Buschenschanken, die ausg’steckt haben, mit Öffnungszeiten, Karte und Route.",
             path,
             self.json_ld(self.item_list_ld(f"Heurige in Stammersdorf am {long_date(d)}", [e["heurigen_key"] for e in day_events])) if n else "",
             index=index,
@@ -633,7 +645,7 @@ class HeurigenSiteGenerator:
         <section class="answer">
             <p class="eyebrow" id="day-label">{long_date(d)}</p>
             <h1 class="answer-title" id="day-title">{self.count_headline(n, when)}</h1>
-            <p class="answer-sub">{sub}</p>
+            <p class="answer-sub">{SUBTITLE}</p>
         </section>"""
         if offset is None:
             content = self.list_and_map(day_events, empty)
@@ -643,6 +655,7 @@ class HeurigenSiteGenerator:
                        + f'\n        <p class="empty" id="day-empty"{" hidden" if n else ""}>{empty}</p>')
         body = f"""
 {content}
+        {self.explain_ausgsteckt()}
         <p class="more-link"><a id="day-more" href="/#{d.isoformat()}">Alle Tage im Heurigenkalender →</a></p>"""
         return self.page(head, body, data, current=current, hero=hero)
 
@@ -692,8 +705,8 @@ class HeurigenSiteGenerator:
             for k in keys
         ]
         head = self.generate_head(
-            "Heurigen in Stammersdorf am Wochenende – AusCheckt is",
-            f"Welche Heurigen in Stammersdorf haben am Wochenende ({span}) ausg’steckt? Alle offenen Heurigen und Buschenschanken für Freitag, Samstag und Sonntag mit Öffnungszeiten und Karte.",
+            "Heurige in Stammersdorf am Wochenende geöffnet | AusCheckt is",
+            f"Welche Heurigen in Stammersdorf (1210 Wien) haben am Wochenende ({span}) geöffnet? Alle Heurigen und Buschenschanken, die ausg’steckt haben, mit Öffnungszeiten und Karte.",
             "/wochenende/",
             self.json_ld(self.item_list_ld(f"Heurige in Stammersdorf am Wochenende {span}", keys)) if keys else "",
         )
@@ -701,7 +714,7 @@ class HeurigenSiteGenerator:
         <section class="answer">
             <p class="eyebrow">Wochenende · {span}</p>
             <h1 class="answer-title">{self.count_headline(n, "am Wochenende")}</h1>
-            <p class="answer-sub">Heurigenkalender für Stammersdorf</p>
+            <p class="answer-sub">{SUBTITLE}</p>
         </section>"""
         body = f"""
         <div class="layout">
@@ -710,6 +723,7 @@ class HeurigenSiteGenerator:
             </div>
             <div class="map-wrap"><div id="map" role="region" aria-label="Karte"></div></div>
         </div>
+        {self.explain_ausgsteckt()}
         <p class="more-link"><a href="/">Zum Heurigenkalender →</a></p>"""
         return self.page(head, body, {"mode": "places", "events": places}, current="/wochenende/", hero=hero)
 
@@ -826,7 +840,7 @@ class HeurigenSiteGenerator:
         </div>
 
         <section class="section">
-            <h2>Ausg’steckt-Termine</h2>
+            <h2>Öffnungszeiten und Ausg’steckt-Termine</h2>
 {dates_html}{later_html}
         </section>
 
@@ -986,10 +1000,10 @@ class HeurigenSiteGenerator:
         self.write("index.html", self.generate_index_page(events))
 
         self.write("heute/index.html", self.generate_day_list_page(
-            events, today, "/heute/", "Heurigen in Stammersdorf heute geöffnet – AusCheckt is",
+            events, today, "/heute/", "Heurige in Stammersdorf heute geöffnet | AusCheckt is",
             "heute", "/heute/", offset=0))
         self.write("morgen/index.html", self.generate_day_list_page(
-            events, tomorrow, "/morgen/", "Heurigen in Stammersdorf morgen geöffnet – AusCheckt is",
+            events, tomorrow, "/morgen/", "Heurige in Stammersdorf morgen geöffnet | AusCheckt is",
             "morgen", "/morgen/", offset=1))
         self.write("wochenende/index.html", self.generate_weekend_page(events))
         sitemap += [("/heute/", "daily", "0.9", True), ("/morgen/", "daily", "0.8", True),
@@ -1017,7 +1031,7 @@ class HeurigenSiteGenerator:
         while d <= latest:
             label = long_date(d)
             self.write(f"day/{d.isoformat()}.html", self.generate_day_list_page(
-                events, d, f"/day/{d.isoformat()}.html", f"Heurigen in Stammersdorf am {label} – AusCheckt is",
+                events, d, f"/day/{d.isoformat()}.html", f"Heurige in Stammersdorf am {label} | AusCheckt is",
                 f"am {WEEKDAYS[d.weekday()]}", "", index=False))
             d += timedelta(days=1)
             count += 1

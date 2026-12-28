@@ -858,6 +858,10 @@ main {
   font-weight: 600;
 }
 
+.word-hint {
+  font-weight: 400;
+}
+
 .card-title a {
   color: inherit;
   text-decoration: none;
