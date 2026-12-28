@@ -3,6 +3,8 @@
  * Reads the embedded JSON (#ac-data) and renders the day strip, the list of
  * open Heurigen, the map and the "next opening" overview.
  * Index page: mode "index"; day pages: mode "day" (list is server-rendered);
+ * /heute/ and /morgen/ are day pages with an "offset" to today: they move on to
+ * the current day by themselves if the daily build is late;
  * Heuriger and weekend pages: mode "places" (map of places without times).
  */
 (function () {
@@ -33,7 +35,8 @@
   const longDate = d => `${WEEKDAYS[d.getDay()]}, ${d.getDate()}. ${MONTHS[d.getMonth()]}`;
   const shortDate = d => `${d.getDate()}.${d.getMonth() + 1}.`;
 
-  const now = new Date();
+  // Clock time in Vienna, wherever the visitor (or a search engine) is
+  const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Vienna' }));
   const todayISO = isoDate(now);
   const tomorrowISO = isoDate(addDays(now, 1));
   const nowMin = now.getHours() * 60 + now.getMinutes();
@@ -57,6 +60,12 @@
     const end = minutes(e.end);
     if (nowMin < end) return { cls: 'open', text: 'jetzt offen', order: 0 };
     return { cls: 'closed', text: 'heute schon zu', order: 3 };
+  }
+
+  // Same wording as count_headline() in build_static_site.py
+  function countHeadline(n, when) {
+    if (n === 0) return `Kein Heuriger hat ${when}ausg’steckt`;
+    return n === 1 ? `1 Heuriger hat ${when}ausg’steckt` : `${n} Heurige haben ${when}ausg’steckt`;
   }
 
   function eventsOn(iso) {
@@ -194,11 +203,30 @@
   // ---------- pages without calendar data (festivals, 404) ----------
   if (DATA.mode === 'static') return;
 
+  // /heute/ and /morgen/: the day to show if the page was built on an earlier day
+  function currentDay() {
+    if (DATA.offset === undefined) return DATA.date;
+    const iso = isoDate(addDays(now, DATA.offset));
+    return iso > DATA.date && iso <= DATA.until ? iso : DATA.date;
+  }
+
+  function moveToDay(iso, n) {
+    const d = parseDay(iso);
+    document.getElementById('day-label').textContent = `${longDate(d)} ${d.getFullYear()}`;
+    document.getElementById('day-title').textContent = countHeadline(n, DATA.offset === 0 ? 'heute ' : 'morgen ');
+    document.getElementById('day-more').href = `/#${iso}`;
+    document.getElementById('day-empty').hidden = n > 0;
+    document.querySelector('.layout').classList.toggle('is-empty', n === 0);
+  }
+
   // ---------- day, Heuriger and weekend pages ----------
   if (DATA.mode === 'day' || DATA.mode === 'places') {
-    const events = DATA.events;
+    const day = DATA.mode === 'day' ? currentDay() : null;
+    const moved = day !== null && day !== DATA.date;
+    const events = day ? eventsOn(day) : DATA.events;
     const states = events.map(e => (e.start ? status(e, e.start.slice(0, 10)) : null));
-    if (DATA.mode === 'day' && states.some(Boolean)) {
+    if (moved) moveToDay(day, events.length);
+    if (moved || (day && states.some(Boolean))) {
       document.getElementById('list').innerHTML = events.map((e, i) => cardHTML(e, i, states[i])).join('');
     }
     renderMap(events, states);
@@ -266,7 +294,7 @@
       title.textContent = iso === todayISO ? "Heute hat kein Heuriger ausg’steckt" : "Kein Heuriger hat ausg’steckt";
     } else {
       const when = iso === todayISO ? 'heute ' : iso === tomorrowISO ? 'morgen ' : '';
-      title.textContent = n === 1 ? `1 Heuriger hat ${when}ausg’steckt` : `${n} Heurige haben ${when}ausg’steckt`;
+      title.textContent = countHeadline(n, when);
     }
 
     sub.innerHTML = '';

@@ -11,7 +11,7 @@
             if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
         } catch (e) {}
     </script>
-    <meta name="description" content="Welche Heurigen in Stammersdorf haben morgen (Montag, 28. Dezember 2026) ausg’steckt? Öffnungszeiten, Karte und Route zu allen offenen Heurigen und Buschenschanken.">
+    <meta name="description" content="Welche Heurigen in Stammersdorf haben morgen (Dienstag, 29. Dezember 2026) ausg’steckt? Öffnungszeiten, Karte und Route zu allen offenen Heurigen und Buschenschanken.">
     <link rel="canonical" href="https://auschecktis.at/morgen/">
     <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#151814" media="(prefers-color-scheme: dark)">
@@ -21,7 +21,7 @@
     <meta property="og:locale" content="de_AT">
     <meta property="og:site_name" content="AusCheckt is">
     <meta property="og:title" content="Heurigen in Stammersdorf morgen geöffnet – AusCheckt is">
-    <meta property="og:description" content="Welche Heurigen in Stammersdorf haben morgen (Montag, 28. Dezember 2026) ausg’steckt? Öffnungszeiten, Karte und Route zu allen offenen Heurigen und Buschenschanken.">
+    <meta property="og:description" content="Welche Heurigen in Stammersdorf haben morgen (Dienstag, 29. Dezember 2026) ausg’steckt? Öffnungszeiten, Karte und Route zu allen offenen Heurigen und Buschenschanken.">
     <meta property="og:url" content="https://auschecktis.at/morgen/">
     <meta property="og:image" content="https://auschecktis.at/assets/photos/weingarten-og.jpg">
     <meta property="og:image:width" content="1200">
@@ -44,7 +44,7 @@
 {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "Heurige in Stammersdorf am Montag, 28. Dezember 2026",
+  "name": "Heurige in Stammersdorf am Dienstag, 29. Dezember 2026",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -75,8 +75,8 @@
             <img class="hero-photo" src="/assets/photos/weingarten-1200.webp" srcset="/assets/photos/weingarten-1200.webp 1200w, /assets/photos/weingarten-2000.webp 2000w" sizes="(max-width: 639px) 520px, 100vw" width="2000" height="1500" alt="Holztisch und Klappsessel in der Wiese vor Weinreben, am Horizont die Skyline von Wien" fetchpriority="high" decoding="async">
 
         <section class="answer">
-            <p class="eyebrow">Montag, 28. Dezember 2026</p>
-            <h1 class="answer-title">2 Heurige haben morgen ausg’steckt</h1>
+            <p class="eyebrow" id="day-label">Dienstag, 29. Dezember 2026</p>
+            <h1 class="answer-title" id="day-title">2 Heurige haben morgen ausg’steckt</h1>
             <p class="answer-sub">Heurigenkalender für Stammersdorf</p>
         </section>
         </div>
@@ -90,7 +90,7 @@
                 <span class="card-num" aria-hidden="true">1</span>
                 <div class="card-body">
                     <h3 class="card-title"><a href="/heuriger/reinbacher/">Reinbacher</a></h3>
-                    <p class="card-hours"><time datetime="2026-12-28T14:00:00">ab 14:00 Uhr</time></p>
+                    <p class="card-hours"><time datetime="2026-12-29T14:00:00">ab 14:00 Uhr</time></p>
                 </div>
                 <div class="card-actions"><a class="btn" href="https://maps.app.goo.gl/JGnLhrKxq3E1YwJe6" target="_blank" rel="noopener">Route</a><a class="card-web" href="https://www.wienerwein.at/betrieb/4158300/buschenschank-reinbacher" target="_blank" rel="noopener">Website</a></div>
             </li>
@@ -99,14 +99,15 @@
                 <span class="card-num" aria-hidden="true">2</span>
                 <div class="card-body">
                     <h3 class="card-title"><a href="/heuriger/gerhard-klager/">Gerhard Klager</a></h3>
-                    <p class="card-hours"><time datetime="2026-12-28T15:00:00">ab 15:00 Uhr</time></p>
+                    <p class="card-hours"><time datetime="2026-12-29T15:00:00">ab 15:00 Uhr</time></p>
                 </div>
                 <div class="card-actions"><a class="btn" href="https://maps.app.goo.gl/kFDSYZwJ7ZJjXGkW8" target="_blank" rel="noopener">Route</a><a class="card-web" href="https://www.weingutklager.at/" target="_blank" rel="noopener">Website</a></div>
             </li>
             </ol>
             <div class="map-wrap"><div id="map" role="region" aria-label="Karte"></div></div>
         </div>
-        <p class="more-link"><a href="/#2026-12-28">Alle Tage im Heurigenkalender →</a></p>
+        <p class="empty" id="day-empty" hidden>Schau im <a href="/">Kalender</a> nach, wann wieder Heurige offen haben.</p>
+        <p class="more-link"><a id="day-more" href="/#2026-12-29">Alle Tage im Heurigenkalender →</a></p>
         </div>
     </main>
     
@@ -126,7 +127,7 @@ Website:
 ">Heurigen melden</a></p>
     </footer>
     
-    <script id="ac-data" type="application/json">{"mode": "day", "date": "2026-12-28", "events": [{"title": "Reinbacher", "start": "2026-12-28T14:00:00", "end": "2026-12-28T23:59:00", "url": "https://www.wienerwein.at/betrieb/4158300/buschenschank-reinbacher", "mapLink": "https://maps.app.goo.gl/JGnLhrKxq3E1YwJe6", "lat": 48.299416, "lng": 16.420275, "page": "/heuriger/reinbacher/"}, {"title": "Gerhard Klager", "start": "2026-12-28T15:00:00", "end": "2026-12-28T23:59:00", "url": "https://www.weingutklager.at/", "mapLink": "https://maps.app.goo.gl/kFDSYZwJ7ZJjXGkW8", "lat": 48.302043, "lng": 16.408253, "page": "/heuriger/gerhard-klager/"}]}</script>
+    <script id="ac-data" type="application/json">{"mode": "day", "date": "2026-12-29", "events": [{"title": "Reinbacher", "start": "2026-12-29T14:00:00", "end": "2026-12-29T23:59:00", "url": "https://www.wienerwein.at/betrieb/4158300/buschenschank-reinbacher", "mapLink": "https://maps.app.goo.gl/JGnLhrKxq3E1YwJe6", "lat": 48.299416, "lng": 16.420275, "page": "/heuriger/reinbacher/"}, {"title": "Gerhard Klager", "start": "2026-12-29T15:00:00", "end": "2026-12-29T23:59:00", "url": "https://www.weingutklager.at/", "mapLink": "https://maps.app.goo.gl/kFDSYZwJ7ZJjXGkW8", "lat": 48.302043, "lng": 16.408253, "page": "/heuriger/gerhard-klager/"}, {"title": "Reinbacher", "start": "2026-12-30T14:00:00", "end": "2026-12-30T23:59:00", "url": "https://www.wienerwein.at/betrieb/4158300/buschenschank-reinbacher", "mapLink": "https://maps.app.goo.gl/JGnLhrKxq3E1YwJe6", "lat": 48.299416, "lng": 16.420275, "page": "/heuriger/reinbacher/"}, {"title": "Gerhard Klager", "start": "2026-12-30T15:00:00", "end": "2026-12-30T23:59:00", "url": "https://www.weingutklager.at/", "mapLink": "https://maps.app.goo.gl/kFDSYZwJ7ZJjXGkW8", "lat": 48.302043, "lng": 16.408253, "page": "/heuriger/gerhard-klager/"}, {"title": "Wieninger", "start": "2027-01-01T12:00:00", "end": "2027-01-01T22:00:00", "url": "https://heuriger-wieninger.at/", "mapLink": "https://maps.app.goo.gl/BVXh2eVXX8NrVKWQ7", "lat": 48.301319, "lng": 16.414341, "page": "/heuriger/wieninger/"}, {"title": "Gerhard Klager", "start": "2027-01-02T12:00:00", "end": "2027-01-02T23:59:00", "url": "https://www.weingutklager.at/", "mapLink": "https://maps.app.goo.gl/kFDSYZwJ7ZJjXGkW8", "lat": 48.302043, "lng": 16.408253, "page": "/heuriger/gerhard-klager/"}, {"title": "Wieninger", "start": "2027-01-02T12:00:00", "end": "2027-01-02T23:59:00", "url": "https://heuriger-wieninger.at/", "mapLink": "https://maps.app.goo.gl/BVXh2eVXX8NrVKWQ7", "lat": 48.301319, "lng": 16.414341, "page": "/heuriger/wieninger/"}, {"title": "Gerhard Klager", "start": "2027-01-03T12:00:00", "end": "2027-01-03T23:59:00", "url": "https://www.weingutklager.at/", "mapLink": "https://maps.app.goo.gl/kFDSYZwJ7ZJjXGkW8", "lat": 48.302043, "lng": 16.408253, "page": "/heuriger/gerhard-klager/"}, {"title": "Wieninger", "start": "2027-01-03T12:00:00", "end": "2027-01-03T22:00:00", "url": "https://heuriger-wieninger.at/", "mapLink": "https://maps.app.goo.gl/BVXh2eVXX8NrVKWQ7", "lat": 48.301319, "lng": 16.414341, "page": "/heuriger/wieninger/"}, {"title": "Gerhard Klager", "start": "2027-01-04T13:00:00", "end": "2027-01-04T23:59:00", "url": "https://www.weingutklager.at/", "mapLink": "https://maps.app.goo.gl/kFDSYZwJ7ZJjXGkW8", "lat": 48.302043, "lng": 16.408253, "page": "/heuriger/gerhard-klager/"}, {"title": "Zur Duschl", "start": "2027-01-06T11:30:00", "end": "2027-01-06T22:00:00", "url": "https://zurduschl.at/home/", "mapLink": "https://maps.app.goo.gl/CoZ6xnrieM4SHKtEA", "lat": 48.308095, "lng": 16.403033, "page": "/heuriger/zur-duschl/"}, {"title": "Gerhard Klager", "start": "2027-01-06T12:00:00", "end": "2027-01-06T23:59:00", "url": "https://www.weingutklager.at/", "mapLink": "https://maps.app.goo.gl/kFDSYZwJ7ZJjXGkW8", "lat": 48.302043, "lng": 16.408253, "page": "/heuriger/gerhard-klager/"}, {"title": "Wieninger", "start": "2027-01-06T12:00:00", "end": "2027-01-06T22:00:00", "url": "https://heuriger-wieninger.at/", "mapLink": "https://maps.app.goo.gl/BVXh2eVXX8NrVKWQ7", "lat": 48.301319, "lng": 16.414341, "page": "/heuriger/wieninger/"}, {"title": "Zur Duschl", "start": "2027-01-07T11:30:00", "end": "2027-01-07T22:00:00", "url": "https://zurduschl.at/home/", "mapLink": "https://maps.app.goo.gl/CoZ6xnrieM4SHKtEA", "lat": 48.308095, "lng": 16.403033, "page": "/heuriger/zur-duschl/"}, {"title": "Gerhard Klager", "start": "2027-01-07T13:00:00", "end": "2027-01-07T23:59:00", "url": "https://www.weingutklager.at/", "mapLink": "https://maps.app.goo.gl/kFDSYZwJ7ZJjXGkW8", "lat": 48.302043, "lng": 16.408253, "page": "/heuriger/gerhard-klager/"}, {"title": "Zur Duschl", "start": "2027-01-08T11:30:00", "end": "2027-01-08T22:00:00", "url": "https://zurduschl.at/home/", "mapLink": "https://maps.app.goo.gl/CoZ6xnrieM4SHKtEA", "lat": 48.308095, "lng": 16.403033, "page": "/heuriger/zur-duschl/"}, {"title": "Gerhard Klager", "start": "2027-01-08T13:00:00", "end": "2027-01-08T23:59:00", "url": "https://www.weingutklager.at/", "mapLink": "https://maps.app.goo.gl/kFDSYZwJ7ZJjXGkW8", "lat": 48.302043, "lng": 16.408253, "page": "/heuriger/gerhard-klager/"}, {"title": "Zur Duschl", "start": "2027-01-09T11:30:00", "end": "2027-01-09T22:00:00", "url": "https://zurduschl.at/home/", "mapLink": "https://maps.app.goo.gl/CoZ6xnrieM4SHKtEA", "lat": 48.308095, "lng": 16.403033, "page": "/heuriger/zur-duschl/"}, {"title": "Gerhard Klager", "start": "2027-01-09T12:00:00", "end": "2027-01-09T23:59:00", "url": "https://www.weingutklager.at/", "mapLink": "https://maps.app.goo.gl/kFDSYZwJ7ZJjXGkW8", "lat": 48.302043, "lng": 16.408253, "page": "/heuriger/gerhard-klager/"}, {"title": "Wieninger", "start": "2027-01-09T12:00:00", "end": "2027-01-09T23:59:00", "url": "https://heuriger-wieninger.at/", "mapLink": "https://maps.app.goo.gl/BVXh2eVXX8NrVKWQ7", "lat": 48.301319, "lng": 16.414341, "page": "/heuriger/wieninger/"}, {"title": "Zur Duschl", "start": "2027-01-10T11:30:00", "end": "2027-01-10T21:00:00", "url": "https://zurduschl.at/home/", "mapLink": "https://maps.app.goo.gl/CoZ6xnrieM4SHKtEA", "lat": 48.308095, "lng": 16.403033, "page": "/heuriger/zur-duschl/"}, {"title": "Gerhard Klager", "start": "2027-01-10T12:00:00", "end": "2027-01-10T23:59:00", "url": "https://www.weingutklager.at/", "mapLink": "https://maps.app.goo.gl/kFDSYZwJ7ZJjXGkW8", "lat": 48.302043, "lng": 16.408253, "page": "/heuriger/gerhard-klager/"}, {"title": "Wieninger", "start": "2027-01-10T12:00:00", "end": "2027-01-10T22:00:00", "url": "https://heuriger-wieninger.at/", "mapLink": "https://maps.app.goo.gl/BVXh2eVXX8NrVKWQ7", "lat": 48.301319, "lng": 16.414341, "page": "/heuriger/wieninger/"}, {"title": "Gerhard Klager", "start": "2027-01-11T13:00:00", "end": "2027-01-11T23:59:00", "url": "https://www.weingutklager.at/", "mapLink": "https://maps.app.goo.gl/kFDSYZwJ7ZJjXGkW8", "lat": 48.302043, "lng": 16.408253, "page": "/heuriger/gerhard-klager/"}, {"title": "Reinbacher", "start": "2027-01-11T14:00:00", "end": "2027-01-11T23:59:00", "url": "https://www.wienerwein.at/betrieb/4158300/buschenschank-reinbacher", "mapLink": "https://maps.app.goo.gl/JGnLhrKxq3E1YwJe6", "lat": 48.299416, "lng": 16.420275, "page": "/heuriger/reinbacher/"}, {"title": "Reinbacher", "start": "2027-01-12T14:00:00", "end": "2027-01-12T23:59:00", "url": "https://www.wienerwein.at/betrieb/4158300/buschenschank-reinbacher", "mapLink": "https://maps.app.goo.gl/JGnLhrKxq3E1YwJe6", "lat": 48.299416, "lng": 16.420275, "page": "/heuriger/reinbacher/"}], "offset": 1, "until": "2027-01-12"}</script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="/assets/app.js"></script>
     <!-- GoatCounter -->
