@@ -6,10 +6,12 @@ Exits with status 1 if any error is found, so the build/deploy stops.
 
 import json
 import os
+import re
 import sys
 from datetime import datetime
 
 REQUIRED_MASTER_FIELDS = ["label", "website", "address", "link_opening_hours_page", "comment", "location", "lat", "lng"]
+DETAIL_FIELDS = ["phone", "food", "garden", "transit", "parking", "payment", "notes", "sources", "checked"]
 REQUIRED_EVENT_FIELDS = ["title", "start", "end"]
 REQUIRED_FEST_FIELDS = ["slug", "name", "description", "location", "website", "link_dates_page", "comment", "dates"]
 
@@ -51,6 +53,21 @@ def validate_feste(base_dir: str) -> list:
     return errors
 
 
+def validate_details(key: str, details: dict) -> list:
+    """All fields are optional, but every entry needs a source and the day it was checked"""
+    where = f"heurigen_list.json [{key}] details"
+    errors = [f"{where}: unknown field '{f}'" for f in details if f not in DETAIL_FIELDS]
+    if not details.get("sources"):
+        errors.append(f"{where}: 'sources' missing")
+    try:
+        datetime.strptime(details.get("checked", ""), "%Y-%m-%d")
+    except ValueError:
+        errors.append(f"{where}: 'checked' must be a date (YYYY-MM-DD)")
+    if "phone" in details and not re.fullmatch(r"\+43 \d+ \d+", details["phone"]):
+        errors.append(f"{where}: phone must look like '+43 1 2924106'")
+    return errors
+
+
 def validate(base_dir: str = ".") -> list:
     errors = validate_feste(base_dir)
     data_dir = os.path.join(base_dir, "data")
@@ -67,6 +84,8 @@ def validate(base_dir: str = ".") -> list:
                 errors.append(f"heurigen_list.json [{key}]: field '{field}' missing")
         if not isinstance(entry.get("lat"), (int, float)) or not isinstance(entry.get("lng"), (int, float)):
             errors.append(f"heurigen_list.json [{key}]: lat/lng must be numbers")
+        if "details" in entry:
+            errors += validate_details(key, entry["details"])
         has_data = os.path.exists(os.path.join(data_dir, f"{key}.json"))
         if entry.get("permanently_closed"):
             if has_data:

@@ -26,6 +26,16 @@ DAYS_AHEAD = 14
 CONTACT_EMAIL = "the.stevee@gmail.com"
 GITHUB_REPO = "https://github.com/sektionschef/auschecktis"
 
+# Optional "details" of a Heuriger in heurigen_list.json, in display order ("phone" comes first)
+DETAIL_LABELS = [
+    ("food", "Essen"),
+    ("garden", "Garten"),
+    ("transit", "Öffentlich"),
+    ("parking", "Parken"),
+    ("payment", "Zahlung"),
+    ("notes", "Gut zu wissen"),
+]
+
 WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
 WD_SHORT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 SCHEMA_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -66,6 +76,11 @@ def hours_label(event: Dict[str, Any]) -> str:
 
 def event_date(event: Dict[str, Any]) -> date:
     return date.fromisoformat(event["start"][:10])
+
+
+def phone_label(phone: str) -> str:
+    """Austrian number as dialled locally, e.g. "+43 1 2924106" -> "01 2924106" """
+    return re.sub(r"^\+43 ", "0", phone)
 
 
 def esc(text: Any) -> str:
@@ -225,6 +240,8 @@ class HeurigenSiteGenerator:
             ld["image"] = f"{BASE_URL}/assets/photos/{self.photos['heurige'][h['key']]['file']}-og.jpg"
         if h.get("website"):
             ld["sameAs"] = [h["website"]]
+        if h.get("details", {}).get("phone"):
+            ld["telephone"] = h["details"]["phone"]
         if h.get("location"):
             ld["hasMap"] = h["location"]
         if events:
@@ -727,6 +744,26 @@ class HeurigenSiteGenerator:
         <p class="more-link"><a href="/">Zum Heurigenkalender →</a></p>"""
         return self.page(head, body, {"mode": "places", "events": places}, current="/wochenende/", hero=hero)
 
+    def details_html(self, h: Dict[str, Any]) -> str:
+        """Phone, food, garden, directions … as far as they are known"""
+        details = h.get("details", {})
+        rows = []
+        if details.get("phone"):
+            tel = details["phone"].replace(" ", "")
+            rows.append(("Telefon", f'<a href="tel:{esc(tel)}">{esc(phone_label(details["phone"]))}</a>'))
+        rows += [(label, esc(details[field])) for field, label in DETAIL_LABELS if details.get(field)]
+        if not rows:
+            return ""
+        items = "\n".join(f"                <div><dt>{label}</dt><dd>{value}</dd></div>" for label, value in rows)
+        return f"""
+        <section class="section">
+            <h2>Auf einen Blick</h2>
+            <dl class="details">
+{items}
+            </dl>
+        </section>
+"""
+
     def other_heurige(self, h: Dict[str, Any]) -> str:
         links = " ".join(f'<a href="{o["page"]}">{esc(o["label"])}</a>' for o in self.active if o["key"] != h["key"])
         return f"""
@@ -864,7 +901,7 @@ class HeurigenSiteGenerator:
             </section>
             {aside}
         </div>
-
+{self.details_html(h)}
         <section class="section">
             <h2>Ausg’steckt-Termine</h2>
 {dates_html}{later_html}

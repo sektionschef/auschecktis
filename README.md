@@ -118,6 +118,11 @@ convert original.jpg -auto-orient -resize 1200x630^ -gravity center -extent 1200
   its page, marked "Dauerhaft geschlossen", and is listed separately on the index page, but
   never counts as a Heuriger without known dates. It has no `data/<key>.json`; the validator
   reports one. Skip it when refreshing opening hours.
+- `details` (optional) holds what helps visitors choose, shown under "Auf einen Blick" on the
+  Heuriger page: `phone` (`+43 1 2924106`), `food`, `garden`, `transit`, `parking`, `payment`
+  and `notes`. Leave out what is unknown. `sources` (list of URLs, required) and `checked`
+  (date, required) are for maintenance only. Take facts from the Heuriger's own website, its
+  wienerwein.at profile or wien.info, and write them in your own words.
 - `comment` may contain manually-curated corrections/exceptions — always take precedence
   over what's parsed from the website.
 

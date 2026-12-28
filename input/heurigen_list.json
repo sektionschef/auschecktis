@@ -7,7 +7,19 @@
         "comment": "",
         "location": "https://maps.app.goo.gl/vNFmAdBddrLGkxpA7",
         "lat": 48.303258,
-        "lng": 16.410771
+        "lng": 16.410771,
+        "details": {
+            "phone": "+43 699 12850522",
+            "food": "Hausgemachtes Heurigenbuffet und Mehlspeisen",
+            "garden": "Naturgarten",
+            "transit": "Straßenbahn 30 oder 31 bis Stammersdorf, dann 10 bis 15 Minuten zu Fuß",
+            "parking": "Beim Presshaus gibt es kaum Parkplätze. Besser in der Stammersdorfer Straße parken und durch den Kirchenpark gehen.",
+            "sources": [
+                "https://biohof-steindl.at/?page_id=5",
+                "https://biohof-steindl.at/?page_id=345"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "almdudler_standl": {
         "label": "Bernreiters Marillengartl",
@@ -17,7 +29,17 @@
         "comment": "Dieser Heuriger hat immer Samstag, Sonntag und Feiertag geöffnet, ab 12 Uhr bis 22 Uhr. Ausnahme: In der Winterpause geschlossen, hier gilt die Website (Stand Dezember 2026: Winterpause bis Frühjahr 2027).",
         "location": "https://maps.app.goo.gl/b5X7Qv3eLyCFCnnx6",
         "lat": 48.306453,
-        "lng": 16.413757
+        "lng": 16.413757,
+        "details": {
+            "phone": "+43 1 2923680",
+            "food": "Kleine kalte Schmankerl, dazu Wein, Traubensaft und Marillennektar von den eigenen Bäumen",
+            "garden": "Tische unter Marillenbäumen",
+            "sources": [
+                "https://www.bernreiter.at/",
+                "https://www.bernreiter.at/kontakt"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "wieninger": {
         "label": "Wieninger",
@@ -27,7 +49,21 @@
         "comment": "Die Öffnungszeiten auf der Website sind nicht eindeutig. Die sichere Variante ist folgende: Samstag 12:00 - 00:00 und Sonntag & Feiertags 12:00 - 22:00 Uhr",
         "location": "https://maps.app.goo.gl/BVXh2eVXX8NrVKWQ7",
         "lat": 48.301319,
-        "lng": 16.414341
+        "lng": 16.414341,
+        "details": {
+            "phone": "+43 1 2924106",
+            "food": "Warme und kalte Speisen vom Buffet, etwa Schweinsbraten, Schnitzel, Aufstriche und Strudel",
+            "garden": "Gastgarten",
+            "transit": "Bus 30A bis Freiheitsplatz, dann rund 2 Minuten zu Fuß. Mit der Straßenbahn 31 bis Stammersdorf sind es rund 10 Minuten.",
+            "notes": "Einen Tisch kannst du online, telefonisch oder per E-Mail reservieren.",
+            "sources": [
+                "https://heuriger-wieninger.at/",
+                "https://heuriger-wieninger.at/kontakt/",
+                "https://heuriger-wieninger.at/unser-angebot/",
+                "https://www.wien.info/de/heuriger-wieninger-128104"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "goebel": {
         "label": "Helmut Krenek",
@@ -37,7 +73,18 @@
         "comment": "",
         "location": "https://maps.app.goo.gl/nz4UDcfQR89Ji6Fm7",
         "lat": 48.31041,
-        "lng": 16.401148
+        "lng": 16.401148,
+        "details": {
+            "phone": "+43 1 2948420",
+            "food": "Warme Wiener Küche und kalte Speisen nach der Karte, im Herbst Weidegansl",
+            "garden": "Laube mit Weinranken im Weingarten",
+            "parking": "Eigener Parkplatz, die Zufahrt durch die Kellergasse ist erlaubt.",
+            "sources": [
+                "https://www.helmut-krenek.at/",
+                "https://www.helmut-krenek.at/speisekarte/"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "biohof_nummer_5": {
         "label": "Biohof N°5",
@@ -47,7 +94,19 @@
         "comment": "bei Schönwetter Samstag und Sonntag ab 14:00 Uhr",
         "location": "https://maps.app.goo.gl/sCdkrf5bgXvmQER37",
         "lat": 48.30696791263042,
-        "lng": 16.423986826531245
+        "lng": 16.423986826531245,
+        "details": {
+            "phone": "+43 680 2028594",
+            "food": "Würstel, Speck, Aufstriche, Käse, Eier und Kuchen vom Hof, in Selbstbedienung",
+            "garden": "Du sitzt draußen in der Wiese, deshalb nur bei Schönwetter offen.",
+            "transit": "Straßenbahn 30 oder 31 bis Stammersdorf, dann rund 10 Minuten zu Fuß",
+            "payment": "Bankomatkarte möglich",
+            "sources": [
+                "https://wein.nummer5.at/ausgsteckt-kalender/",
+                "https://wein.nummer5.at/"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "leopold": {
         "label": "Winzerhof Leopold",
@@ -57,7 +116,19 @@
         "comment": "",
         "location": "https://maps.app.goo.gl/MQRQRNUwhp2N9krm9",
         "lat": 48.301991,
-        "lng": 16.408575
+        "lng": 16.408575,
+        "details": {
+            "phone": "+43 1 2921356",
+            "food": "Warmes Buffet mit Braten, kalte Jause, fleischlos etwa gebackenes Gemüse und Nudelauflauf",
+            "garden": "Gastgarten",
+            "transit": "Bus 501 oder 510 bis Liebleitnergasse, dann rund 2 Minuten zu Fuß. Mit der Straßenbahn 31 bis Stammersdorf sind es rund 10 Minuten.",
+            "notes": "Spielzimmer und Spielplatz für Kinder",
+            "sources": [
+                "https://www.klager.at/heuriger/",
+                "https://www.klager.at/kontakt/"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "reinbacher": {
         "label": "Reinbacher",
@@ -67,7 +138,15 @@
         "comment": "",
         "location": "https://maps.app.goo.gl/JGnLhrKxq3E1YwJe6",
         "lat": 48.299416,
-        "lng": 16.420275
+        "lng": 16.420275,
+        "details": {
+            "phone": "+43 1 2927509",
+            "food": "Kleines kaltes Buffet",
+            "sources": [
+                "https://www.wienerwein.at/betrieb/4158300/buschenschank-reinbacher"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "klager": {
         "label": "Gerhard Klager",
@@ -77,7 +156,17 @@
         "comment": "hier ist ein genauer Plan als pdf lokal gespeichert: für 2026 input/WeingutKlager_2026_105x74mm_final.pdf, für 2027 input/WeingutKlager_2027_Online.pdf",
         "location": "https://maps.app.goo.gl/kFDSYZwJ7ZJjXGkW8",
         "lat": 48.302043,
-        "lng": 16.408253
+        "lng": 16.408253,
+        "details": {
+            "phone": "+43 1 2924107",
+            "food": "Österreichische Küche mit saisonalen Produkten aus der Region",
+            "garden": "Gastgarten",
+            "sources": [
+                "https://www.weingutklager.at/heuriger/",
+                "https://www.wien.info/de/weingut-klager-128092"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "dornroeschenkeller": {
         "label": "Dornröschenkeller",
@@ -87,7 +176,18 @@
         "comment": "",
         "location": "https://maps.app.goo.gl/hAc5sih71HKBRAQ58",
         "lat": 48.304676,
-        "lng": 16.405246
+        "lng": 16.405246,
+        "details": {
+            "phone": "+43 1 2948660",
+            "food": "Buffet mit hausgemachten Aufstrichen, Salaten und großer Käseauswahl",
+            "garden": "Gastgarten",
+            "transit": "Straßenbahn 30 oder 31 bis Stammersdorf, dann rund 15 Minuten zu Fuß bis zum unteren Ende der Kellergasse",
+            "sources": [
+                "https://www.wienerwein.at/betrieb/4334329/dornroeschenkeller-familie-vrbicky",
+                "https://www.wienerwein.at/sites/wienerwein.at/files/infoblatt_besucherinnen_stkg.pdf"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "duschl": {
         "label": "Zur Duschl",
@@ -97,7 +197,22 @@
         "comment": "Bitte ignoriere das Facebook Widget.",
         "location": "https://maps.app.goo.gl/CoZ6xnrieM4SHKtEA",
         "lat": 48.308095,
-        "lng": 16.403033
+        "lng": 16.403033,
+        "details": {
+            "phone": "+43 664 8750574",
+            "food": "Warm etwa Fleischknödel, Grammelknödel und Flammkuchen, kalt Winzerjause, Käseplatte und Aufstriche",
+            "garden": "Dachterrasse mit bis zu 120 Plätzen im Sommer",
+            "transit": "Bus 501 ab Floridsdorf (U6) fährt durch die Kellergasse.",
+            "parking": "Keine Kurzparkzone",
+            "notes": "Reservierung telefonisch",
+            "sources": [
+                "https://zurduschl.at/home/",
+                "https://zurduschl.at/menuekarte/",
+                "https://zurduschl.at/anfahrt/",
+                "https://www.wienerwein.at/sites/wienerwein.at/files/infoblatt_besucherinnen_stkg.pdf"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "gustl": {
         "label": "Zum Gustl",
@@ -107,7 +222,18 @@
         "comment": "",
         "location": "https://maps.app.goo.gl/9wZRCPRvie7xRhq59",
         "lat": 48.309052471420365,
-        "lng": 16.402192471156756
+        "lng": 16.402192471156756,
+        "details": {
+            "phone": "+43 699 11659723",
+            "transit": "Bus 501 ab Floridsdorf (U6) fährt durch die Kellergasse.",
+            "notes": "Laut Website bis auf Weiteres geschlossen",
+            "sources": [
+                "https://manuelnoessing.com/buschenschank/",
+                "http://www.manuelnoessing.com/kontakt.html",
+                "https://www.wienerwein.at/sites/wienerwein.at/files/infoblatt_besucherinnen_stkg.pdf"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "kammerer": {
         "label": "Kammerer junior",
@@ -117,7 +243,20 @@
         "comment": "Öffnungszeiten beziehen sich auf das ganze Jahr.",
         "location": "https://maps.app.goo.gl/iuQx22fyfP7ZWwaS9",
         "lat": 48.310394,
-        "lng": 16.401341
+        "lng": 16.401341,
+        "details": {
+            "phone": "+43 676 7987558",
+            "food": "Typische Heurigenschmankerl",
+            "garden": "Große Dachterrasse mit Blick über Wien",
+            "transit": "Straßenbahn 31 bis Stammersdorf, dann Bus 501 bis Senderstraße",
+            "parking": "Eigener Parkplatz",
+            "notes": "Spielecke für Kinder",
+            "sources": [
+                "https://www.buschenschank-kammererjunior.com/",
+                "https://www.buschenschank-kammererjunior.com/?page_id=34"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "weinhandwerk": {
         "label": "Weinhandwerk",
@@ -127,7 +266,19 @@
         "comment": "",
         "location": "https://maps.app.goo.gl/WRito6P5jyQ3UQPy9",
         "lat": 48.311834,
-        "lng": 16.397312
+        "lng": 16.397312,
+        "details": {
+            "phone": "+43 664 3835725",
+            "food": "Bäuerliche Küche und kleine Tapas, immer auch vegetarisch und vegan",
+            "transit": "Bus 501 ab Floridsdorf (U6) bis Senderstraße, dann rund 3 Minuten zu Fuß",
+            "parking": "Großer Parkplatz am Anfang der Senderstraße, keine Kurzparkzone",
+            "notes": "Ab 10 Personen bitte reservieren.",
+            "sources": [
+                "https://www.weinhandwerk.at/kontakt-lage/",
+                "https://www.weinhandwerk.at/tischreservierung/"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "walter": {
         "label": "Weingut Walter",
@@ -137,7 +288,21 @@
         "comment": "",
         "location": "https://maps.app.goo.gl/GUJzMHBan2rkDRWGA",
         "lat": 48.30218,
-        "lng": 16.386704
+        "lng": 16.386704,
+        "details": {
+            "phone": "+43 664 1903469",
+            "food": "Tiroler Hausspeck, Gamswürstel und Hirschschinken",
+            "garden": "Garten mit Laube, mitten im Weingarten",
+            "transit": "Straßenbahn 26 bis Strebersdorf, Edmund-Hawranek-Platz, dann 15 bis 20 Minuten zu Fuß",
+            "parking": "Entlang der Straße Am Bisamberg. Ins Navi „Am Bisamberg 1“ eingeben.",
+            "payment": "Maestro, Visa, Mastercard und Diners",
+            "notes": "Reservierung telefonisch oder per E-Mail",
+            "sources": [
+                "https://weingut-walter-wien.at/",
+                "https://www.wien.info/de/weingut-walter-wien-126238"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "ausblick_wien": {
         "label": "Ausblick Wien",
@@ -147,7 +312,20 @@
         "comment": "",
         "location": "https://maps.app.goo.gl/i7mbWDvyyxyXVZD18",
         "lat": 48.309302,
-        "lng": 16.398806
+        "lng": 16.398806,
+        "details": {
+            "phone": "+43 660 4633537",
+            "food": "Kalte Speisen wie Brettljause und Aufstriche",
+            "transit": "Bus 501 ab Floridsdorf (U6) bis Senderstraße, dann rund 2 Minuten zu Fuß",
+            "parking": "Parkplatz in der Senderstraße",
+            "notes": "Online reservieren geht bis etwa 12 Stunden vorher, danach telefonisch.",
+            "sources": [
+                "https://www.ausblick.wien/",
+                "https://www.ausblick.wien/kontakt",
+                "https://www.wien.info/de/ausblick-wien-126770"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "christl": {
         "label": "Zur Christl",
@@ -157,7 +335,21 @@
         "comment": "",
         "location": "https://maps.app.goo.gl/AuiuvDhziTTMzGKK9",
         "lat": 48.308494,
-        "lng": 16.40244
+        "lng": 16.40244,
+        "details": {
+            "phone": "+43 1 2928739",
+            "food": "Warmes Buffet mit Knödeln und Schweinsbraten, kalt Aufstriche, Salate, Wurst und Käse, fleischlos etwa Gemüseaufläufe",
+            "garden": "Sonnenterrasse mit Blick über Wien",
+            "transit": "Bus 501 ab Floridsdorf (U6) bis Stammersdorfer Kellergasse, dann rund 10 Minuten bergauf. Von der Straßenbahn 30 oder 31 (Endstation Stammersdorf) sind es rund 30 Minuten.",
+            "parking": "Vor dem Haus, keine Kurzparkzone",
+            "notes": "Tisch online reservierbar",
+            "sources": [
+                "https://www.zurchristl.at/kontakt",
+                "https://www.zurchristl.at/heurigenbuffet",
+                "https://www.zurchristl.at/das-lokal"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "szuets": {
         "label": "Szürts/Suchel",
@@ -167,7 +359,19 @@
         "comment": "",
         "location": "https://maps.app.goo.gl/tx3geHLXfFNfKpbt7",
         "lat": 48.307472,
-        "lng": 16.395853
+        "lng": 16.395853,
+        "details": {
+            "phone": "+43 660 7667090",
+            "food": "Warm etwa Schnitzel, Hendlhaxe und Kümmelbraten, kalt Platten und Brote, vegetarisch etwa Käferbohnensalat und Aufstrichbrote",
+            "garden": "Gastgarten mit Sonnenschirmen und altem Kirschbaum",
+            "transit": "Bus 501 ab Floridsdorf (U6) bis Senderstraße, dann rund 7 Minuten zu Fuß. Am Wochenende fährt er etwa stündlich.",
+            "parking": "Senderparkplatz am oberen Ende der Kellergasse, dann rund 7 Minuten zu Fuß",
+            "notes": "Kleiner Spielplatz, Hunde willkommen. Größere Runden am besten vorher anrufen.",
+            "sources": [
+                "https://weinbausuchel.at/"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "wieninger_next": {
         "label": "Wieninger.next Pop-up",
@@ -187,7 +391,19 @@
         "comment": "Laut Profil sind die Aussteckzeiten telefonisch zu erfragen (0664 4618055).",
         "location": "https://www.google.com/maps/search/?api=1&query=Stammersdorfer+Kellergasse+75,+1210+Wien",
         "lat": 48.308049,
-        "lng": 16.402719
+        "lng": 16.402719,
+        "details": {
+            "phone": "+43 664 4618055",
+            "food": "Hausmannskost vom warmen und kalten Buffet, etwa Specklinsen und hausgemachte Bratwürste",
+            "garden": "Gastgarten",
+            "transit": "Bus 501 ab Floridsdorf (U6) fährt durch die Kellergasse.",
+            "payment": "Nur Barzahlung",
+            "sources": [
+                "https://www.wienerwein.at/betrieb/4164407/buschenschank-schreckenschlager",
+                "https://www.wienerwein.at/sites/wienerwein.at/files/infoblatt_besucherinnen_stkg.pdf"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "reichl": {
         "label": "Weinhof Reichl",
@@ -197,7 +413,17 @@
         "comment": "Aussteckzeiten sind noch nicht bekannt. Die Website zeigte im Dezember 2026 nur ein Bild ohne lesbaren Text, das Profil auf wienerwein.at (https://www.wienerwein.at/betrieb/4176502/weinhof-reichl) nennt keine Termine.",
         "location": "https://www.google.com/maps/search/?api=1&query=Stammersdorfer+Stra%C3%9Fe+41,+1210+Wien",
         "lat": 48.301903,
-        "lng": 16.411214
+        "lng": 16.411214,
+        "details": {
+            "phone": "+43 1 2924233",
+            "food": "Buffet und Schmankerl aus der Küche",
+            "garden": "Großer Garten mit Sonne und Schatten, Weinlaube und alten Laubbäumen",
+            "transit": "Straßenbahn 30 oder 31 bis Stammersdorf",
+            "sources": [
+                "https://www.wienerwein.at/betrieb/4176502/weinhof-reichl"
+            ],
+            "checked": "2026-12-28"
+        }
     },
     "helm": {
         "label": "Weingut Helm",
