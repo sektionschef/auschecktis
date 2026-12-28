@@ -938,8 +938,40 @@ main {
   color: var(--green-dark);
 }
 
+.place-status.is-closed {
+  background: var(--amber-soft);
+  border-color: transparent;
+  color: var(--amber);
+}
+
 #map.map-small {
   height: 240px;
+}
+
+.details {
+  margin: 14px 0 0;
+  border-top: 1px solid var(--line);
+  max-width: 760px;
+}
+
+.details > div {
+  display: grid;
+  grid-template-columns: clamp(4.8rem, 22vw, 7.5rem) 1fr;
+  gap: 12px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.details dt {
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0;
+}
+
+.details a {
+  color: var(--green);
 }
 
 .months {
@@ -1033,6 +1065,10 @@ h2 + .chip-links {
 .chip-links a:hover {
   border-color: var(--green);
   color: var(--green);
+}
+
+.chip-links-closed a {
+  color: var(--closed);
 }
 
 /* ---------- Weekend page ---------- */
