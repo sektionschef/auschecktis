@@ -17,6 +17,10 @@ from zoneinfo import ZoneInfo
 
 BASE_URL = "https://auschecktis.at"
 
+# /heute/ and /morgen/ contain the openings of this many further days, so that
+# assets/app.js can show the right day even if the daily build is late
+DAYS_AHEAD = 14
+
 # Reports ("Heurigen melden") go to this address. It is only assembled by
 # assets/app.js, so it never appears as plain text in the HTML.
 CONTACT_EMAIL = "the.stevee@gmail.com"
@@ -606,8 +610,9 @@ class HeurigenSiteGenerator:
         </section>"""
 
     def generate_day_list_page(self, events: List[Dict[str, Any]], d: date, path: str, title: str,
-                               when: str, current: str, index: bool = True) -> str:
-        """List page for one day: /heute/, /morgen/ and the dated /day/ pages"""
+                               when: str, current: str, index: bool = True, offset: Optional[int] = None) -> str:
+        """List page for one day: /heute/, /morgen/ and the dated /day/ pages.
+        `offset` (days after today) marks a page that always shows the current day."""
         day_events = self.events_on(events, d)
         n = len(day_events)
         sub = "Heurigenkalender für Stammersdorf"
@@ -620,15 +625,25 @@ class HeurigenSiteGenerator:
             index=index,
         )
         data = {"mode": "day", "date": d.isoformat(), "events": [self.public_event(e) for e in day_events]}
+        if offset is not None:
+            until = (d + timedelta(days=DAYS_AHEAD)).isoformat()
+            data.update(offset=offset, until=until, events=[
+                self.public_event(e) for e in events if d.isoformat() <= e["start"][:10] <= until])
         hero = f"""
         <section class="answer">
-            <p class="eyebrow">{long_date(d)}</p>
-            <h1 class="answer-title">{self.count_headline(n, when)}</h1>
+            <p class="eyebrow" id="day-label">{long_date(d)}</p>
+            <h1 class="answer-title" id="day-title">{self.count_headline(n, when)}</h1>
             <p class="answer-sub">{sub}</p>
         </section>"""
+        if offset is None:
+            content = self.list_and_map(day_events, empty)
+        else:
+            # Always include list, map and the empty text: app.js may need any of them
+            content = (self.list_and_map(day_events)
+                       + f'\n        <p class="empty" id="day-empty"{" hidden" if n else ""}>{empty}</p>')
         body = f"""
-{self.list_and_map(day_events, empty)}
-        <p class="more-link"><a href="/#{d.isoformat()}">Alle Tage im Heurigenkalender →</a></p>"""
+{content}
+        <p class="more-link"><a id="day-more" href="/#{d.isoformat()}">Alle Tage im Heurigenkalender →</a></p>"""
         return self.page(head, body, data, current=current, hero=hero)
 
     def weekend_dates(self) -> List[date]:
@@ -972,10 +987,10 @@ class HeurigenSiteGenerator:
 
         self.write("heute/index.html", self.generate_day_list_page(
             events, today, "/heute/", "Heurigen in Stammersdorf heute geöffnet – AusCheckt is",
-            "heute", "/heute/"))
+            "heute", "/heute/", offset=0))
         self.write("morgen/index.html", self.generate_day_list_page(
             events, tomorrow, "/morgen/", "Heurigen in Stammersdorf morgen geöffnet – AusCheckt is",
-            "morgen", "/morgen/"))
+            "morgen", "/morgen/", offset=1))
         self.write("wochenende/index.html", self.generate_weekend_page(events))
         sitemap += [("/heute/", "daily", "0.9", True), ("/morgen/", "daily", "0.8", True),
                     ("/wochenende/", "daily", "0.9", True)]
