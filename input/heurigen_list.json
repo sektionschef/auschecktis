@@ -188,5 +188,26 @@
         "location": "https://www.google.com/maps/search/?api=1&query=Stammersdorfer+Kellergasse+75,+1210+Wien",
         "lat": 48.308049,
         "lng": 16.402719
+    },
+    "reichl": {
+        "label": "Weinhof Reichl",
+        "website": "https://www.weinhof-reichl.at/",
+        "address": "Stammersdorfer Straße 41",
+        "link_opening_hours_page": "",
+        "comment": "Aussteckzeiten sind noch nicht bekannt. Die Website zeigte im Dezember 2026 nur ein Bild ohne lesbaren Text, das Profil auf wienerwein.at (https://www.wienerwein.at/betrieb/4176502/weinhof-reichl) nennt keine Termine.",
+        "location": "https://www.google.com/maps/search/?api=1&query=Stammersdorfer+Stra%C3%9Fe+41,+1210+Wien",
+        "lat": 48.301903,
+        "lng": 16.411214
+    },
+    "helm": {
+        "label": "Weingut Helm",
+        "website": "https://www.weingut-helm.at/",
+        "address": "Stammersdorfer Straße 121",
+        "link_opening_hours_page": "",
+        "comment": "Dauerhaft geschlossen (Stand Dezember 2026), keine Termine mehr eintragen.",
+        "permanently_closed": true,
+        "location": "https://maps.app.goo.gl/k6FZPRdSSfdqdpVJA",
+        "lat": 48.299725,
+        "lng": 16.419279
     }
 }

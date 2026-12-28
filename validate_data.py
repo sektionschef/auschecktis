@@ -67,7 +67,11 @@ def validate(base_dir: str = ".") -> list:
                 errors.append(f"heurigen_list.json [{key}]: field '{field}' missing")
         if not isinstance(entry.get("lat"), (int, float)) or not isinstance(entry.get("lng"), (int, float)):
             errors.append(f"heurigen_list.json [{key}]: lat/lng must be numbers")
-        if not os.path.exists(os.path.join(data_dir, f"{key}.json")):
+        has_data = os.path.exists(os.path.join(data_dir, f"{key}.json"))
+        if entry.get("permanently_closed"):
+            if has_data:
+                errors.append(f"data/{key}.json: '{key}' is permanently closed, move the file to data/archive/")
+        elif not has_data:
             errors.append(f"heurigen_list.json [{key}]: data/{key}.json missing")
 
     for filename in sorted(os.listdir(data_dir)):

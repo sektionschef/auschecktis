@@ -71,6 +71,7 @@ Wichtige Anweisungen
 * Verwende input/austrian_public_holidays_<Jahr>.json (z. B. input/austrian_public_holidays_2026.json) als Feiertags-Referenz (gesetzliche Feiertage in Österreich), wenn Kommentare oder Webseiten Feiertage erwähnen.
 * Öffnungszeiten, die in der Vergangenheit lagen, sind irrelevant. Bitte nur zukünftige Öffnungszeiten berücksichtigen.
 * Beim Aktualisieren ersetzt du nur die Einträge im angefragten Zeitraum. Einträge außerhalb des Zeitraums bleiben unverändert. Wenn du eine Datei vollständig ersetzt, lege die alte Version vorher in **data/archive/** ab.
+* Heurige mit **permanently_closed** in der Heurigenliste haben dauerhaft geschlossen. Überspringe sie und lege keine Datei in **data** an.
 * Wenn eine Website keine Termine für den angefragten Zeitraum nennt, erfinde keine. Lass den Zeitraum leer und melde das dem Benutzer.
 
 ## Feste

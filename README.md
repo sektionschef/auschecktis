@@ -114,6 +114,10 @@ convert original.jpg -auto-orient -resize 1200x630^ -gravity center -extent 1200
 - `website` / `location` (Google Maps link) / `lat` / `lng` are copied onto every event.
 - `link_opening_hours_page` is the **only** page that should be consulted for hours. It is
   left empty when the hours are on the `website` itself — then use `website`.
+- `permanently_closed` (optional, `true`) marks a Heuriger that has closed for good. It keeps
+  its page, marked "Dauerhaft geschlossen", and is listed separately on the index page, but
+  never counts as a Heuriger without known dates. It has no `data/<key>.json`; the validator
+  reports one. Skip it when refreshing opening hours.
 - `comment` may contain manually-curated corrections/exceptions — always take precedence
   over what's parsed from the website.
 
@@ -196,6 +200,9 @@ Key rules from `input/prompt.md`:
 - **Zum Gustl**: closed until further notice according to the website (December 2026).
 - **Bernreiters Marillengartl**: takes a winter break. The website announces the reopening
   for spring 2027, so no dates are entered until then.
+- **Weinhof Reichl**: opening hours are not known yet (`data/reichl.json` is empty). In
+  December 2026 the website showed only an image, and the wienerwein.at profile has no dates.
+- **Weingut Helm**: permanently closed, see `permanently_closed`.
 - **Gerhard Klager**: the printed calendars in `input/` are the source. Tuesday and Wednesday are
   rest days except on public holidays.
 - **Dornröschenkeller** — the own domain is offline; dates come from the wienerwein.at

@@ -934,6 +934,12 @@ main {
   color: var(--green-dark);
 }
 
+.place-status.is-closed {
+  background: var(--amber-soft);
+  border-color: transparent;
+  color: var(--amber);
+}
+
 #map.map-small {
   height: 240px;
 }
@@ -1029,6 +1035,10 @@ h2 + .chip-links {
 .chip-links a:hover {
   border-color: var(--green);
   color: var(--green);
+}
+
+.chip-links-closed a {
+  color: var(--closed);
 }
 
 /* ---------- Weekend page ---------- */
