@@ -26,6 +26,16 @@ DAYS_AHEAD = 14
 CONTACT_EMAIL = "the.stevee@gmail.com"
 GITHUB_REPO = "https://github.com/sektionschef/auschecktis"
 
+# Optional "details" of a Heuriger in heurigen_list.json, in display order ("phone" comes first)
+DETAIL_LABELS = [
+    ("food", "Essen"),
+    ("garden", "Garten"),
+    ("transit", "Öffentlich"),
+    ("parking", "Parken"),
+    ("payment", "Zahlung"),
+    ("notes", "Gut zu wissen"),
+]
+
 WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
 WD_SHORT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 SCHEMA_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -68,6 +78,11 @@ def event_date(event: Dict[str, Any]) -> date:
     return date.fromisoformat(event["start"][:10])
 
 
+def phone_label(phone: str) -> str:
+    """Austrian number as dialled locally, e.g. "+43 1 2924106" -> "01 2924106" """
+    return re.sub(r"^\+43 ", "0", phone)
+
+
 def esc(text: Any) -> str:
     """HTML-escape (attributes always use double quotes, so ' can stay as is)"""
     return html.escape(str(text), quote=False).replace('"', "&quot;")
@@ -88,6 +103,11 @@ class HeurigenSiteGenerator:
             h["key"] = key
             h["slug"] = slugify(h["label"])
             h["page"] = f"/heuriger/{h['slug']}/"
+
+        # Permanently closed Heurige only get a page and a note on the index page
+        by_label = sorted(self.heurigen_master.values(), key=lambda h: h["label"].lower())
+        self.active = [h for h in by_label if not h.get("permanently_closed")]
+        self.closed = [h for h in by_label if h.get("permanently_closed")]
 
         feste_path = os.path.join(self.input_dir, "feste.json")
         self.feste = []
@@ -220,6 +240,8 @@ class HeurigenSiteGenerator:
             ld["image"] = f"{BASE_URL}/assets/photos/{self.photos['heurige'][h['key']]['file']}-og.jpg"
         if h.get("website"):
             ld["sameAs"] = [h["website"]]
+        if h.get("details", {}).get("phone"):
+            ld["telephone"] = h["details"]["phone"]
         if h.get("location"):
             ld["hasMap"] = h["location"]
         if events:
@@ -403,7 +425,7 @@ class HeurigenSiteGenerator:
         checked = f"Öffnungszeiten zuletzt geprüft am {self.last_checked}. " if self.last_checked else ""
         heurigen = " · ".join(
             f'<a href="{h["page"]}">{esc(h["label"])}</a>'
-            for h in sorted(self.heurigen_master.values(), key=lambda h: h["label"].lower())
+            for h in self.active
         )
         feste = " · ".join(f'<a href="/feste/{f["slug"]}/">{esc(f["name"])}</a>' for f in self.feste)
         return f"""
@@ -477,7 +499,7 @@ class HeurigenSiteGenerator:
         upcoming = [self.public_event(e) for e in events if e["start"][:10] >= today]
         today_events = self.events_on(events, self.today)
 
-        heurigen = sorted(self.heurigen_master.values(), key=lambda h: h["label"].lower())
+        heurigen = self.active
         heurigen_data = [
             {"title": h["label"], "url": h.get("website", ""), "mapLink": h.get("location", ""), "page": h["page"]}
             for h in heurigen
@@ -495,6 +517,15 @@ class HeurigenSiteGenerator:
             else:
                 none_items.append(f'<li><a href="{h["page"]}">{esc(h["label"])}</a></li>')
         all_items = [item for _, item in sorted(all_items, key=lambda x: x[0])]
+
+        closed_html = ""
+        if self.closed:
+            closed_items = "".join(f'<li><a href="{h["page"]}">{esc(h["label"])}</a></li>' for h in self.closed)
+            closed_html = f"""
+            <div>
+                <h3 class="all-none-title">Dauerhaft geschlossen</h3>
+                <ul class="chip-links chip-links-closed">{closed_items}</ul>
+            </div>"""
 
         feste_items = []
         for f in self.feste:
@@ -543,7 +574,7 @@ class HeurigenSiteGenerator:
             <div id="all-none"{'' if none_items else ' hidden'}>
                 <h3 class="all-none-title">Derzeit ohne bekannte Termine</h3>
                 <ul class="chip-links" id="all-none-list">{''.join(none_items)}</ul>
-            </div>
+            </div>{closed_html}
         </section>
 
         <section class="section" id="feste">
@@ -713,6 +744,56 @@ class HeurigenSiteGenerator:
         <p class="more-link"><a href="/">Zum Heurigenkalender →</a></p>"""
         return self.page(head, body, {"mode": "places", "events": places}, current="/wochenende/", hero=hero)
 
+    def details_html(self, h: Dict[str, Any]) -> str:
+        """Phone, food, garden, directions … as far as they are known"""
+        details = h.get("details", {})
+        rows = []
+        if details.get("phone"):
+            tel = details["phone"].replace(" ", "")
+            rows.append(("Telefon", f'<a href="tel:{esc(tel)}">{esc(phone_label(details["phone"]))}</a>'))
+        rows += [(label, esc(details[field])) for field, label in DETAIL_LABELS if details.get(field)]
+        if not rows:
+            return ""
+        items = "\n".join(f"                <div><dt>{label}</dt><dd>{value}</dd></div>" for label, value in rows)
+        return f"""
+        <section class="section">
+            <h2>Auf einen Blick</h2>
+            <dl class="details">
+{items}
+            </dl>
+        </section>
+"""
+
+    def other_heurige(self, h: Dict[str, Any]) -> str:
+        links = " ".join(f'<a href="{o["page"]}">{esc(o["label"])}</a>' for o in self.active if o["key"] != h["key"])
+        return f"""
+        <section class="section">
+            <h2>Weitere Heurige in Stammersdorf</h2>
+            <p class="chip-links">{links}</p>
+        </section>"""
+
+    def generate_closed_page(self, h: Dict[str, Any]) -> str:
+        """Page of a permanently closed Heuriger: no dates, no website, no opening hours in the markup"""
+        name = esc(h["label"])
+        head = self.generate_head(
+            f"{h['label']} Stammersdorf: dauerhaft geschlossen | AusCheckt is",
+            f"{h['label']} in Stammersdorf ({self.full_address(h)}) hat dauerhaft geschlossen. "
+            "Hier siehst du, welche Heurigen in der Nähe offen haben.",
+            h["page"],
+            self.json_ld([self.breadcrumb_ld([("AusCheckt is", "/"), ("Heurige", "/#alle"), (h["label"], h["page"])])]),
+        )
+        body = f"""
+        <nav class="breadcrumb" aria-label="Brotkrumen"><a href="/">Heurigenkalender</a> › <a href="/#alle">Heurige</a> › {name}</nav>
+        <section class="place">
+            <h1 class="place-title">{name}</h1>
+            <p class="place-address">Ehemaliger Heuriger in Stammersdorf · {esc(self.full_address(h))}</p>
+            <p class="place-status is-closed">Dauerhaft geschlossen</p>
+            <p>Dieser Heurige steckt nicht mehr aus.</p>
+            <div class="place-actions"><a class="btn" href="/heute/">Wer hat heute offen?</a></div>
+        </section>
+{self.other_heurige(h)}"""
+        return self.page(head, body, None, leaflet=False)
+
     def generate_heuriger_page(self, h: Dict[str, Any], events: List[Dict[str, Any]]) -> str:
         today = self.today.isoformat()
         upcoming = [e for e in events if e["heurigen_key"] == h["key"] and e["start"][:10] >= today]
@@ -795,10 +876,6 @@ class HeurigenSiteGenerator:
         site_css, route_css = ("btn btn-ghost", "btn") if upcoming or not h.get("website") else ("btn", "btn btn-ghost")
         website = f'<a class="{site_css}" href="{esc(h["website"])}" target="_blank" rel="noopener">Website</a>' if h.get("website") else ""
         route = f'<a class="{route_css}" href="{esc(h["location"])}" target="_blank" rel="noopener">Route</a>' if h.get("location") else ""
-        others = " ".join(
-            f'<a href="{o["page"]}">{esc(o["label"])}</a>'
-            for o in sorted(self.heurigen_master.values(), key=lambda o: o["label"].lower()) if o["key"] != h["key"]
-        )
 
         ld = [
             {"@context": "https://schema.org", **self.business_ld(h, upcoming)},
@@ -824,16 +901,12 @@ class HeurigenSiteGenerator:
             </section>
             {aside}
         </div>
-
+{self.details_html(h)}
         <section class="section">
             <h2>Ausg’steckt-Termine</h2>
 {dates_html}{later_html}
         </section>
-
-        <section class="section">
-            <h2>Weitere Heurige in Stammersdorf</h2>
-            <p class="chip-links">{others}</p>
-        </section>"""
+{self.other_heurige(h)}"""
         return self.page(head, body, {"mode": "places", "events": [place]})
 
     def generate_fest_page(self, fest: Dict[str, Any], events: List[Dict[str, Any]]) -> str:
@@ -997,9 +1070,12 @@ class HeurigenSiteGenerator:
 
         # One page per Heuriger (replaces pages of renamed/removed Heurigen)
         shutil.rmtree(os.path.join(self.output_dir, "heuriger"), ignore_errors=True)
-        for h in sorted(self.heurigen_master.values(), key=lambda h: h["label"].lower()):
+        for h in self.active:
             self.write(f"heuriger/{h['slug']}/index.html", self.generate_heuriger_page(h, events))
             sitemap.append((h["page"], "daily", "0.8", True))
+        for h in self.closed:
+            self.write(f"heuriger/{h['slug']}/index.html", self.generate_closed_page(h))
+            sitemap.append((h["page"], "yearly", "0.3", False))
         print(f"🍷 Generated {len(self.heurigen_master)} Heurigen pages")
 
         shutil.rmtree(os.path.join(self.output_dir, "feste"), ignore_errors=True)
