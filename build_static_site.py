@@ -525,8 +525,8 @@ class HeurigenSiteGenerator:
             self.item_list_ld("Heurige und Buschenschanken in Stammersdorf", [h["key"] for h in heurigen]),
         ]
         head = self.generate_head(
-            "Heurige in Stammersdorf: heute offen & alle Termine | AusCheckt is",
-            "Welcher Heurige in Stammersdorf (1210 Wien) hat heute geöffnet, wer hat am Wochenende ausg’steckt? Öffnungszeiten, Karte und Route aller Heurigen und Buschenschanken im Ort.",
+            "Heurige in Stammersdorf: heute offen & Öffnungszeiten | AusCheckt is",
+            "Welcher Heurige in Stammersdorf (1210 Wien) hat heute geöffnet, wer hat am Wochenende ausg’steckt? Öffnungszeiten, Karte und Route aller Heurigen und Buschenschanken rund um die Kellergasse.",
             "/",
             self.json_ld(ld),
         )
