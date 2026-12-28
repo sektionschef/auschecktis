@@ -9,9 +9,11 @@ on:
     branches: [ main ]
 
   # Rebuild daily so past day pages and the sitemap are refreshed
-  # (02:00 UTC = 03:00/04:00 Vienna)
+  # (23:17 UTC = 00:17 Vienna in winter, 01:17 in summer). GitHub often starts
+  # scheduled runs hours late, so this is as early as possible after midnight and
+  # not on the full hour. Until it has run, assets/app.js corrects /heute/ and /morgen/.
   schedule:
-    - cron: '0 2 * * *'
+    - cron: '17 23 * * *'
 
 permissions:
   contents: write

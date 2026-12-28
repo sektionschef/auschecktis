@@ -234,9 +234,12 @@ cd generated && python3 -m http.server 8000
 
 ### Automation (GitHub Actions)
 
-- Builds and deploys on pushes to `main`, daily at 02:00 UTC (so past day pages drop out
+- Builds and deploys on pushes to `main`, daily at 23:17 UTC, just after midnight in Vienna (so past day pages drop out
   and the sitemap stays current), and on manual workflow dispatch
   (`.github/workflows/build-deploy.yml`).
+- GitHub often starts scheduled runs hours late. Until the build has run, `assets/app.js` moves
+  `/heute/` and `/morgen/` on to the current day in Vienna. Both pages contain the openings of the
+  next 14 days for this (`DAYS_AHEAD` in `build_static_site.py`).
 - Deploys `generated/` to the `gh-pages` branch / GitHub Pages under the custom domain
   `auschecktis.at` (see `input/assets/CNAME`).
 - `generated/` is not committed; CI always builds it from scratch.
@@ -248,7 +251,7 @@ cd generated && python3 -m http.server 8000
 | URL | Content | Indexed |
 |---|---|---|
 | `/` | Today's answer, day strip, list + map, next opening of every Heuriger, festivals, FAQ | yes |
-| `/heute/`, `/morgen/` | Who is open today / tomorrow (rebuilt daily) | yes |
+| `/heute/`, `/morgen/` | Who is open today / tomorrow (rebuilt daily, corrected in the browser if the build is late) | yes |
 | `/wochenende/` | Friday–Sunday of the current or next weekend | yes |
 | `/heuriger/<slug>/` | One page per Heuriger: address, next opening, all upcoming dates, map | yes |
 | `/feste/<slug>/` | Mailüfterl, Weintage, Weinwandertag, Stürmische Tage: date and who is open | yes |
