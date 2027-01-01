@@ -212,10 +212,13 @@ Key rules from `input/prompt.md`:
   rest days except on public holidays.
 - **Dornröschenkeller** — the own domain is offline; dates come from the wienerwein.at
   profile.
-- **Bartholomäus Hütte**, **Keller am Berg**: off the site since December 2026 because no
-  current dates are known. To bring one back, move its entry from `input/heurigen_paused.json`
-  to `input/heurigen_list.json` and create `data/<key>.json` with the new dates. The 2026 dates
+- **Bartholomäus Hütte**: off the site since December 2026 because no current dates are known.
+  To bring it back, move its entry from `input/heurigen_paused.json` to
+  `input/heurigen_list.json` and create `data/<key>.json` with the new dates. The 2026 dates
   are in `data/archive/<key>_2026.json`.
+- **Keller am Berg**: back on the site since January 2027. The website gives weekly hours
+  without an end date. They are entered through 8 December 2027, because the next Christmas
+  break is not published yet.
 - Many Buschenschanken close at short notice in bad weather (Bartholomäus Hütte,
   Biohof N°5, Zum Gustl, Ausblick Wien). The site can't reflect that.
 
